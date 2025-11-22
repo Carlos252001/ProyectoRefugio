@@ -1,0 +1,301 @@
+<div class="container mt-4">
+  <!-- Botones de navegación -->
+  <div class="d-flex justify-content-end mb-3 gap-2">
+    <a [routerLink]="['/admin/formularios']" class="btn btn-outline-secondary" 
+       style="border-color: #085979; color: #085979;">
+      <i class="material-icons align-middle">assignment</i> Ver formularios
+    </a>
+    <a [routerLink]="['/mascotas']" class="btn btn-outline-warning"
+       style="border-color: #64BABE; color: #64BABE;">
+      <i class="material-icons align-middle">pets</i> Ver mascotas
+    </a>
+    <a [routerLink]="['/admin/register-admin']" class="btn btn-outline-info"
+       style="border-color: #64BABE; color: #64BABE;">
+       <i class="material-icons align-middle">person_add</i> Registrar Admin
+    </a>
+    
+    <!-- Botón de Cerrar Sesión -->
+    <button class="btn btn-outline-danger" (click)="logout()"
+            style="border-color: #F3505A; color: #F3505A;">
+      <i class="material-icons align-middle">logout</i> Cerrar Sesión
+    </button>
+  </div>
+
+  <!-- Sección de Resumen y Recordatorios -->
+  <div class="row mb-4">
+    <!-- Tarjeta de Estadísticas -->
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 h-100" style="background-color: #ECEBEA; border-radius: 15px;">
+        <div class="card-header border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+          <h5 class="mb-0">
+            <i class="material-icons align-middle">analytics</i> Resumen de Donaciones
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row text-center">
+            <div class="col-4">
+              <div class="p-3" style="background-color: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+                <h3 class="mb-1" style="color: #085979;">S/ {{estadisticas?.totales?.totalRecaudado || 0}}</h3>
+                <small style="color: #343434;">Total Recaudado</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3" style="background-color: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+                <h3 class="mb-1" style="color: #64BABE;">{{estadisticas?.totales?.totalDonaciones || 0}}</h3>
+                <small style="color: #343434;">Total Donaciones</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3" style="background-color: rgba(255, 255, 255, 0.9); border-radius: 10px;">
+                <h3 class="mb-1" style="color: #F3505A;">S/ {{estadisticas?.totales?.promedioDonacion?.toFixed(2) || 0}}</h3>
+                <small style="color: #343434;">Promedio por Donación</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjeta de Recordatorios -->
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100" style="background-color: #ECEBEA; border-radius: 15px;">
+        <div class="card-header border-0 d-flex justify-content-between align-items-center" 
+             style="background-color: #F3505A; color: white; border-radius: 15px 15px 0 0;">
+          <h5 class="mb-0">
+            <i class="material-icons align-middle">notifications</i> Recordatorios
+          </h5>
+          <button class="btn btn-sm" (click)="verificarRecordatorios()" 
+                  style="background-color: rgba(255,255,255,0.2); color: white; border: none;">
+            <i class="material-icons align-middle">refresh</i>
+          </button>
+        </div>
+        <div class="card-body">
+          <div *ngIf="recordatorios.length === 0" class="text-center py-3">
+            <i class="material-icons" style="color: #64BABE; font-size: 48px;">check_circle</i>
+            <p class="mt-2 mb-0" style="color: #343434;">No hay recordatorios pendientes</p>
+          </div>
+          <div *ngIf="recordatorios.length > 0">
+            <div *ngFor="let recordatorio of recordatorios" class="mb-2 p-2" 
+                 style="background-color: rgba(255, 255, 255, 0.9); border-radius: 8px; border-left: 3px solid #F3505A;">
+              <small class="fw-semibold" style="color: #343434;">{{recordatorio.padrino}}</small>
+              <br>
+              <small style="color: #666;">{{recordatorio.mascota}} - {{recordatorio.fecha_recordatorio | date:'dd/MM/yyyy'}}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulario de registros -->
+  <div class="card shadow-sm mb-4 border-0" style="background-color: #ECEBEA; border-radius: 15px;">
+    <div class="card-header text-center border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+      <h4 class="mb-0">Registro de Donaciones y Apadrinamientos</h4>
+    </div>
+    <div class="card-body p-4">
+      <form #donacionForm="ngForm" (ngSubmit)="addDonacion(donacionForm)">
+        <input type="hidden" name="_id" [(ngModel)]="donacionService.selectedDonacion._id" />
+
+        <div class="row">
+          <!-- Columna Izquierda - Información Personal -->
+          <div class="col-md-6">
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #343434;">
+              <h5 class="mb-3" style="color: #343434;">
+                <i class="material-icons align-middle">person</i> Información Personal
+              </h5>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Nombre *</label>
+                  <input type="text" class="form-control" name="nombre" 
+                    [(ngModel)]="donacionService.selectedDonacion.nombre" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Apellido *</label>
+                  <input type="text" class="form-control" name="apellido" 
+                    [(ngModel)]="donacionService.selectedDonacion.apellido" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="color: #343434;">Teléfono</label>
+                  <input type="text" class="form-control" name="telefono" 
+                    [(ngModel)]="donacionService.selectedDonacion.telefono" 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha - Información de Transacción -->
+          <div class="col-md-6">
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #085979;">
+              <h5 class="mb-3" style="color: #085979;">
+                <i class="material-icons align-middle">payments</i> Información de Transacción
+              </h5>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #085979;">Monto (S/) *</label>
+                  <input type="number" class="form-control" name="monto" 
+                    [(ngModel)]="donacionService.selectedDonacion.monto" step="0.01" min="1" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #085979;">Método de Pago *</label>
+                  <select class="form-control" name="metodo_pago" 
+                    [(ngModel)]="donacionService.selectedDonacion.metodo_pago" required
+                    style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="">Seleccionar</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Yape">Yape</option>
+                    <option value="Plin">Plin</option>
+                    <option value="BCP">BCP</option>
+                    <option value="BBVA">BBVA</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="color: #085979;">Número de Operación</label>
+                  <input type="text" class="form-control" name="numero_operacion" 
+                    [(ngModel)]="donacionService.selectedDonacion.numero_operacion" 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Segunda Fila - Tipo y Destino -->
+        <div class="row">
+          <div class="col-12">
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #F3505A;">
+              <h5 class="mb-3" style="color: #F3505A;">
+                <i class="material-icons align-middle">category</i> Tipo y Destino
+              </h5>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Tipo *</label>
+                  <select class="form-control" name="tipo" 
+                    [(ngModel)]="donacionService.selectedDonacion.tipo" 
+                    (change)="onTipoChange()" required
+                    style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="donacion">Donación</option>
+                    <option value="apadrinamiento">Apadrinamiento</option>
+                  </select>
+                </div>
+                <div class="col-md-5">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Destino *</label>
+                  <select *ngIf="donacionService.selectedDonacion.tipo === 'apadrinamiento'" 
+                    class="form-control" name="destino" 
+                    [(ngModel)]="donacionService.selectedDonacion.destino" required
+                    style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="">Seleccionar mascota</option>
+                    <option *ngFor="let mascota of mascotasDisponibles" [value]="mascota.nombre">
+                      {{ mascota.nombre }} - {{ mascota.estado }}
+                    </option>
+                  </select>
+                  <input *ngIf="donacionService.selectedDonacion.tipo === 'donacion'" 
+                    type="text" class="form-control" value="Refugio" disabled
+                    style="border-color: #64BABE; background-color: #f0f0f0;" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Fecha *</label>
+                  <input type="date" class="form-control" name="fecha_donacion" 
+                    [(ngModel)]="donacionService.selectedDonacion.fecha_donacion" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Admin *</label>
+                  <input type="text" class="form-control" name="administrador_registro" 
+                    [(ngModel)]="donacionService.selectedDonacion.administrador_registro" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="text-center">
+          <button class="btn px-4 py-2 me-3" type="button" (click)="resetForm(donacionForm)" 
+                  style="border-radius: 25px; background-color: #64BABE; color: white; border: none;">
+            <i class="material-icons align-middle">clear</i> Limpiar
+          </button>
+          <button class="btn px-4 py-2" type="submit" [disabled]="!donacionForm.valid" 
+                  style="background-color: #085979; color: white; border: none; border-radius: 25px;">
+            <i class="material-icons align-middle">save</i> Registrar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla de registros -->
+  <div class="card shadow-sm border-0" style="background-color: #ECEBEA; border-radius: 15px;">
+    <div class="card-header text-center border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+      <h4 class="mb-0">Registros de Donaciones y Apadrinamientos</h4>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" style="background-color: rgba(255, 255, 255, 0.98);">
+          <thead class="text-center" style="background-color: #085979; color: white;">
+            <tr>
+              <th style="border-radius: 8px 0 0 0;">Donante/Padrino</th>
+              <th>Monto</th>
+              <th>Método</th>
+              <th>Tipo</th>
+              <th>Destino</th>
+              <th>Fecha</th>
+              <th style="border-radius: 0 8px 0 0;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr *ngFor="let donacion of donacionService.donaciones; let i = index" 
+                [style.background-color]="i % 2 === 0 ? 'rgba(255, 255, 255, 0.98)' : 'rgba(236, 235, 234, 0.7)'">
+              <td class="fw-semibold text-start" style="color: #343434;">
+                {{ donacion.nombre }} {{ donacion.apellido }}
+                <br>
+                <small class="text-muted">{{ donacion.telefono || 'Sin teléfono' }}</small>
+              </td>
+              <td style="color: #343434;">
+                <strong>S/ {{ donacion.monto }}</strong>
+                <br>
+                <small class="text-muted">{{ donacion.numero_operacion || 'Sin operación' }}</small>
+              </td>
+              <td>
+                <span class="badge" 
+                      [style.background-color]="donacion.metodo_pago === 'PayPal' ? '#0070ba' : 
+                                              donacion.metodo_pago === 'Yape' ? '#00d4aa' :
+                                              donacion.metodo_pago === 'Plin' ? '#ff6b00' :
+                                              donacion.metodo_pago === 'BCP' ? '#012169' :
+                                              donacion.metodo_pago === 'BBVA' ? '#004481' : '#64BABE'"
+                      style="border-radius: 12px; color: white;">
+                  {{ donacion.metodo_pago }}
+                </span>
+              </td>
+              <td>
+                <span [ngClass]="donacion.tipo === 'donacion' ? 'badge bg-info' : 'badge bg-warning'" 
+                      style="border-radius: 12px;">
+                  {{ donacion.tipo === 'donacion' ? 'Donación' : 'Apadrinamiento' }}
+                </span>
+              </td>
+              <td style="color: #343434;">{{ donacion.destino }}</td>
+              <td style="color: #343434;">{{ donacion.fecha_donacion | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm me-1" (click)="editDonacion(donacion)" title="Editar" 
+                          style="border-radius: 15px; background-color: #64BABE; border: none;">
+                    <i class="material-icons" style="color: white; font-size: 18px;">edit</i>
+                  </button>
+                  <button class="btn btn-sm" (click)="deleteDonacion(donacion._id!)" title="Eliminar" 
+                          style="border-radius: 15px; background-color: #F3505A; border: none;">
+                    <i class="material-icons" style="color: white; font-size: 18px;">delete</i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

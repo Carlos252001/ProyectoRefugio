@@ -1,0 +1,258 @@
+<!-- Barra de botones principales  -->
+<div class="py-4 d-flex justify-content-center" style="background-color: #085979; gap: 20px; border-bottom: 3px solid #64BABE; width: 100vw; margin: 0; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw;">
+  <button class="btn btn-lg shadow-sm" 
+          style="background-color: #ffffff; color: #343434; border: 2px solid #343434; border-radius: 25px; font-weight: 600; padding: 12px 30px; transition: all 0.3s ease;"
+          [routerLink]="['/mostrarMascotasAdopcion']"
+          onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)';"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+    <i class="material-icons align-middle me-2">pets</i> Adoptar
+  </button>
+  
+  <button class="btn btn-lg shadow-sm" 
+          style="background-color: #64BABE; color: white; border: 2px solid #64BABE; border-radius: 25px; font-weight: 600; padding: 12px 30px; transition: all 0.3s ease;"
+          [routerLink]="['/mostrar-mascotas-apadrinar']"
+          onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)';"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+    <i class="material-icons align-middle me-2">volunteer_activism</i> Apadrinar
+  </button>
+  
+  <button class="btn btn-lg shadow-sm" 
+          style="background-color: #F3505A; color: white; border: 2px solid #F3505A; border-radius: 25px; font-weight: 600; padding: 12px 30px; transition: all 0.3s ease;"
+          [routerLink]="['/donar']"
+          onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 12px rgba(0,0,0,0.15)';"
+          onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+    <i class="material-icons align-middle me-2">favorite</i> Donar
+  </button>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-section" style="background: linear-gradient(rgba(236, 235, 234, 0.95), rgba(236, 235, 234, 0.95)), url('https://i.postimg.cc/dt0bN5K3/paisaje3.jpg'); background-size: cover; background-position: center; min-height: 85vh; display: flex; align-items: center; width: 100vw; margin-left: calc(-50vw + 50%); margin-top: 0; padding-top: 0;">
+  <div class="container-fluid px-0">
+    <div class="row mx-0 align-items-center">
+      <!-- Texto principal -->
+      <div class="col-lg-7 mb-5 mb-lg-0 ps-5">
+        <div class="hero-content">
+          <h1 class="display-4 fw-bold mb-4" style="color: #343434; line-height: 1.2;">
+            Bienvenido al <span style="color: #64BABE;">Refugio</span> de Corazones Peludos
+          </h1>
+          <p class="lead mb-4" style="font-size: 1.4rem; color: #343434; line-height: 1.6;">
+            Donde cada colita que mueve cuenta una historia de esperanza. Conoce a nuestros peluditos 
+            y descubre cómo puedes ser parte de su camino hacia un hogar lleno de amor.
+          </p>
+          <div class="hero-stats d-flex gap-4 mb-5">
+            <div class="stat-item text-center">
+              <div class="stat-number fw-bold" style="color: #343434; font-size: 2rem;">150+</div>
+              <div class="stat-label" style="color: #343434;">Peluditos rescatados</div>
+            </div>
+            <div class="stat-item text-center">
+              <div class="stat-number fw-bold" style="color: #64BABE; font-size: 2rem;">89</div>
+              <div class="stat-label" style="color: #343434;">Adopciones exitosas</div>
+            </div>
+            <div class="stat-item text-center">
+              <div class="stat-number fw-bold" style="color: #F3505A; font-size: 2rem;">45</div>
+              <div class="stat-label" style="color: #343434;">Apadrinamientos activos</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg shadow" 
+                  style="background-color: #085979; border: none; border-radius: 30px; padding: 15px 40px; font-size: 1.2rem; font-weight: 600; color: white;"
+                  [routerLink]="['/mostrarMascotasAdopcion']">
+            <i class="material-icons align-middle me-2">search</i> Conocer a nuestros peluditos
+          </button>
+        </div>
+      </div>
+      
+      <!-- Imagen del hero -->
+      <div class="col-lg-5 pe-0">
+        <div class="hero-image text-center">
+          <img src="https://i.postimg.cc/Ss5LGQLm/perro-Inicio-Portada-Photoroom.png"
+               alt="Perrito feliz del refugio"
+               class="img-fluid"
+               style="max-height: 600px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sección de adopción -->
+<div class="container-fluid px-5 my-5 py-5">
+  <div class="row align-items-center">
+    <!-- Tarjeta de adopción -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden; background-color: #085979;">
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col-md-7">
+              <h3 class="text-white fw-bold mb-3">¿Listo para cambiar una vida?</h3>
+              <p class="text-light mb-4" style="line-height: 1.6;">
+                Adoptar es recibir un amigo que te cambiará la vida. No solo estarás salvando a un peludito, 
+                sino ganando un compañero incondicional para siempre.
+              </p>
+              <button class="btn btn-light btn-lg fw-bold" 
+                      style="border-radius: 25px; padding: 10px 25px; color: #085979;"
+                      [routerLink]="['/mostrarMascotasAdopcion']">
+                <i class="material-icons align-middle me-2">home</i> Adoptar
+              </button>
+            </div>
+            <div class="col-md-5 text-center">
+              <img src="https://i.postimg.cc/Zq3nBTfG/perro-Inicio-Adopcion-Photoroom.png" 
+                   alt="Perrito para adopción" 
+                   class="img-fluid"
+                   style="max-height: 200px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Lista de requisitos -->
+    <div class="col-lg-6">
+      <div class="ps-lg-4">
+        <h4 class="fw-bold mb-4" style="color: #343434; font-size: 1.8rem;">Antes de adoptar, considera que tu nuevo amigo necesitará:</h4>
+        <div class="requirements-list">
+          <div class="d-flex align-items-center mb-3">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #64BABE; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">favorite</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Amor y compañía constante</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #F3505A; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">restaurant</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Alimentación balanceada y agua fresca</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #343434; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">local_hospital</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Atención veterinaria regular</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #64BABE; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">vaccines</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Vacunas y cuidados preventivos</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #F3505A; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">house</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Espacio seguro y cómodo</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <div class="requirement-icon me-3" style="width: 40px; height: 40px; background: #343434; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">directions_run</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Tiempo para ejercicio y juegos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sección de apadrinamiento -->
+<div class="container-fluid px-5 my-5 py-5">
+  <div class="row align-items-center">
+    <!-- Lista de beneficios -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <div class="pe-lg-4">
+        <h4 class="fw-bold mb-4" style="color: #343434; font-size: 1.8rem;">Tu apoyo hace la diferencia</h4>
+        <p class="mb-4" style="color: #343434; font-size: 1.1rem; line-height: 1.6;">
+          Al apadrinar, contribuyes directamente al bienestar de nuestros peluditos mientras esperan su hogar definitivo.
+        </p>
+        <div class="benefits-list">
+          <div class="d-flex align-items-center mb-3">
+            <div class="benefit-icon me-3" style="width: 40px; height: 40px; background: #64BABE; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">local_dining</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Alimentación balanceada de calidad</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="benefit-icon me-3" style="width: 40px; height: 40px; background: #F3505A; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">medical_services</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Atención veterinaria especializada</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="benefit-icon me-3" style="width: 40px; height: 40px; background: #343434; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">vaccines</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Vacunas y tratamientos preventivos</span>
+          </div>
+          <div class="d-flex align-items-center mb-3">
+            <div class="benefit-icon me-3" style="width: 40px; height: 40px; background: #64BABE; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">toys</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Juguetes, camas y enriquecimiento</span>
+          </div>
+          <div class="d-flex align-items-center">
+            <div class="benefit-icon me-3" style="width: 40px; height: 40px; background: #F3505A; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+              <i class="material-icons text-white">monitor_heart</i>
+            </div>
+            <span style="color: #343434; font-size: 1.1rem;">Seguimiento y cuidados personalizados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tarjeta de apadrinamiento -->
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden; background-color: #64BABE;">
+        <div class="card-body p-4">
+          <div class="row align-items-center">
+            <div class="col-md-7">
+              <h3 class="text-white fw-bold mb-3">Apadrina un amigo</h3>
+              <p class="text-light mb-4" style="line-height: 1.6;">
+                Tu apoyo mensual garantiza que cada peludito reciba el cuidado que necesita mientras encuentra su familia para siempre.
+              </p>
+              <button class="btn btn-light btn-lg fw-bold" 
+                      style="border-radius: 25px; padding: 10px 25px; color: #64BABE;"
+                      [routerLink]="['/mostrar-mascotas-apadrinar']">
+                <i class="material-icons align-middle me-2">volunteer_activism</i> Apadrinar
+              </button>
+            </div>
+            <div class="col-md-5 text-center">
+              <img src="https://i.postimg.cc/X7BDGqSN/perro-Inicio-Apadrinar.png" 
+                   alt="Perrito apadrinado feliz" 
+                   class="img-fluid"
+                   style="max-height: 200px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sección de llamado a la acción final -->
+<div class="container-fluid px-5 my-5 py-5 text-center">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="cta-section p-5" style="background-color: #ECEBEA; border: 2px solid #343434; border-radius: 25px;">
+        <h3 class="fw-bold mb-3" style="color: #343434;">Juntos podemos hacer la diferencia</h3>
+        <p class="mb-4" style="color: #343434; font-size: 1.1rem;">
+          Cada pequeña acción cuenta. Ya sea adoptando, apadrinando o donando, estás cambiando vidas.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <button class="btn btn-primary btn-lg" 
+                  style="background-color: #343434; border: none; border-radius: 25px; padding: 12px 30px;"
+                  [routerLink]="['/mostrarMascotasAdopcion']">
+            <i class="material-icons align-middle me-2">pets</i> Adoptar
+          </button>
+          <button class="btn btn-warning btn-lg" 
+                  style="background-color: #64BABE; border: none; border-radius: 25px; padding: 12px 30px; color: white;"
+                  [routerLink]="['/mostrar-mascotas-apadrinar']">
+            <i class="material-icons align-middle me-2">volunteer_activism</i> Apadrinar
+          </button>
+          <button class="btn btn-danger btn-lg" 
+                  style="background-color: #F3505A; border: none; border-radius: 25px; padding: 12px 30px;"
+                  [routerLink]="['/donar']">
+            <i class="material-icons align-middle me-2">favorite</i> Donar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

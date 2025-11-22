@@ -1,0 +1,729 @@
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, #ECEBEA 0%, #ffffff 100%); min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div class="mb-4">
+        <i class="material-icons" style="font-size: 4rem; color: #085979;">pets</i>
+      </div>
+      <h1 class="display-5 fw-bold mb-3" style="color: #343434;">
+        Solicitud de Adopción - {{mascota?.nombre}}
+      </h1>
+      <p class="lead mb-4" style="color: #343434; max-width: 700px; margin: 0 auto;">
+        Completa este formulario para solicitar la adopción de <strong style="color: #085979;">{{mascota?.nombre}}</strong>.
+        <span style="color: #085979; font-weight: 600;">¡Tu compatibilidad será evaluada automáticamente!</span>
+      </p>
+
+      <!-- Información de la Mascota -->
+      <div class="row justify-content-center mt-4" *ngIf="mascota">
+        <div class="col-md-6">
+          <div class="card border-0 shadow-sm" style="background: #f8f9fa;">
+            <div class="card-body text-center">
+              <img [src]="mascota.imagenURL || 'assets/default-pet.jpg'" 
+                   [alt]="mascota.nombre" 
+                   class="rounded-circle mb-3" 
+                   style="width: 100px; height: 100px; object-fit: cover;">
+              <h5 class="card-title">{{mascota.nombre}}</h5>
+              <p class="card-text mb-1">
+                <small class="text-muted">
+                  {{mascota.edad}} años • {{mascota.tamano}} • {{mascota.energia}} energía
+                </small>
+              </p>
+              <p class="card-text" *ngIf="compatibilidadCalculada">
+                <small class="text-muted">
+                  Compatibilidad: <strong>{{compatibilidad}}%</strong> - {{perfilMatch}}
+                </small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="(pasoActual / totalPasos) * 100 + '%'"></div>
+          </div>
+          <div class="progress-steps">
+            <div class="step" [class.active]="pasoActual >= 1" [class.completed]="pasoActual > 1" (click)="irAPaso(1)">
+              <div class="step-icon">1</div>
+              <span class="step-label">Datos Personales</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 2" [class.completed]="pasoActual > 2" (click)="irAPaso(2)">
+              <div class="step-icon">2</div>
+              <span class="step-label">Hogar</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 3" [class.completed]="pasoActual > 3" (click)="irAPaso(3)">
+              <div class="step-icon">3</div>
+              <span class="step-label">Estilo de Vida</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 4" [class.completed]="pasoActual > 4" (click)="irAPaso(4)">
+              <div class="step-icon">4</div>
+              <span class="step-label">Motivación</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card form-card border-0 shadow-lg">
+          <div class="card-body p-4 p-md-5">
+            <form [formGroup]="formularioAdopcion" (ngSubmit)="enviarFormulario()">
+
+              <!-- PASO 1: Datos Personales -->
+              <div *ngIf="pasoActual === 1" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">person</i>
+                  Tus Datos Personales
+                </h4>
+                <p class="step-subtitle">Información necesaria para el proceso de adopción</p>
+
+                <div formGroupName="datosPersonales">
+                  <div class="row">
+                    <!-- Nombres -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Nombres *</label>
+                      <input type="text" class="form-control" formControlName="nombres" placeholder="Ingresa tus nombres">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.nombres')?.invalid && formularioAdopcion.get('datosPersonales.nombres')?.touched" class="text-danger small">
+                        Los nombres son obligatorios (mínimo 2 caracteres)
+                      </div>
+                    </div>
+
+                    <!-- Apellidos -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Apellidos *</label>
+                      <input type="text" class="form-control" formControlName="apellidos" placeholder="Ingresa tus apellidos">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.apellidos')?.invalid && formularioAdopcion.get('datosPersonales.apellidos')?.touched" class="text-danger small">
+                        Los apellidos son obligatorios (mínimo 2 caracteres)
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <!-- Tipo Documento -->
+                    <div class="col-md-4 mb-3">
+                      <label class="form-label">Tipo de Documento *</label>
+                      <select class="form-select" formControlName="tipoDocumento">
+                        <option value="">Seleccionar</option>
+                        <option value="DNI">DNI</option>
+                        <option value="Carnet Extranjería">Carnet Extranjería</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                      </select>
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.tipoDocumento')?.invalid && formularioAdopcion.get('datosPersonales.tipoDocumento')?.touched" class="text-danger small">
+                        El tipo de documento es obligatorio
+                      </div>
+                    </div>
+
+                    <!-- Número Documento -->
+                    <div class="col-md-4 mb-3">
+                      <label class="form-label">Número de Documento *</label>
+                      <input type="text" class="form-control" formControlName="numeroDocumento" placeholder="Ej: 71234567">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.numeroDocumento')?.invalid && formularioAdopcion.get('datosPersonales.numeroDocumento')?.touched" class="text-danger small">
+                        Número de documento inválido (8-12 caracteres alfanuméricos)
+                      </div>
+                    </div>
+
+                    <!-- Teléfono -->
+                    <div class="col-md-4 mb-3">
+                      <label class="form-label">Teléfono *</label>
+                      <input type="tel" class="form-control" formControlName="telefono" placeholder="Ej: +51 987 654 321">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.telefono')?.invalid && formularioAdopcion.get('datosPersonales.telefono')?.touched" class="text-danger small">
+                        Teléfono inválido
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <!-- Email -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Email *</label>
+                      <input type="email" class="form-control" formControlName="email" placeholder="tu@email.com">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.email')?.invalid && formularioAdopcion.get('datosPersonales.email')?.touched" class="text-danger small">
+                        Email inválido
+                      </div>
+                    </div>
+
+                    <!-- Distrito -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Distrito *</label>
+                      <input type="text" class="form-control" formControlName="distrito" placeholder="Ej: Miraflores, Surco">
+                      <div *ngIf="formularioAdopcion.get('datosPersonales.distrito')?.invalid && formularioAdopcion.get('datosPersonales.distrito')?.touched" class="text-danger small">
+                        El distrito es obligatorio
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Dirección -->
+                  <div class="mb-3">
+                    <label class="form-label">Dirección Completa *</label>
+                    <textarea class="form-control" formControlName="direccion" rows="2" placeholder="Av. Siempre Viva 123, Urb. Las Flores"></textarea>
+                    <div *ngIf="formularioAdopcion.get('datosPersonales.direccion')?.invalid && formularioAdopcion.get('datosPersonales.direccion')?.touched" class="text-danger small">
+                      La dirección debe tener al menos 10 caracteres
+                    </div>
+                  </div>
+
+                  <!-- Ciudad (fija) -->
+                  <div class="mb-3">
+                    <label class="form-label">Ciudad *</label>
+                    <input type="text" class="form-control" formControlName="ciudad" readonly>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 2: Información del Hogar -->
+              <div *ngIf="pasoActual === 2" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">home</i>
+                  Información de tu Hogar
+                </h4>
+                <p class="step-subtitle">Para evaluar el entorno donde vivirá {{mascota?.nombre}}</p>
+
+                <div formGroupName="informacionHogar">
+                  <div class="row">
+                    <!-- Tipo Vivienda -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Tipo de Vivienda *</label>
+                      <select class="form-select" formControlName="tipoVivienda">
+                        <option value="">Seleccionar</option>
+                        <option value="Casa">🏠 Casa</option>
+                        <option value="Apartamento">🏢 Apartamento</option>
+                        <option value="Finca">🌳 Finca</option>
+                        <option value="Otro">❓ Otro</option>
+                      </select>
+                      <div *ngIf="formularioAdopcion.get('informacionHogar.tipoVivienda')?.invalid && formularioAdopcion.get('informacionHogar.tipoVivienda')?.touched" class="text-danger small">
+                        El tipo de vivienda es obligatorio
+                      </div>
+                    </div>
+
+                    <!-- Tipo Tenencia -->
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label">Tipo de Tenencia *</label>
+                      <select class="form-select" formControlName="tipoTenencia">
+                        <option value="">Seleccionar</option>
+                        <option value="Propia">Propia</option>
+                        <option value="Alquilada">Alquilada</option>
+                        <option value="Familiar">Familiar</option>
+                        <option value="Otro">Otro</option>
+                      </select>
+                      <div *ngIf="formularioAdopcion.get('informacionHogar.tipoTenencia')?.invalid && formularioAdopcion.get('informacionHogar.tipoTenencia')?.touched" class="text-danger small">
+                        El tipo de tenencia es obligatorio
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tiempo en Vivienda -->
+                  <div class="mb-4">
+                    <label class="form-label">¿Cuánto tiempo llevas en esta vivienda? *</label>
+                    <div class="options-grid">
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.value === 'Menos de 1 año'"
+                              (click)="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.setValue('Menos de 1 año')">
+                        <div class="option-icon">
+                          <i class="material-icons">schedule</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Menos de 1 año</h6>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.value === '1-3 años'"
+                              (click)="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.setValue('1-3 años')">
+                        <div class="option-icon">
+                          <i class="material-icons">calendar_today</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>1-3 años</h6>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.value === '3-5 años'"
+                              (click)="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.setValue('3-5 años')">
+                        <div class="option-icon">
+                          <i class="material-icons">event</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>3-5 años</h6>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.value === 'Más de 5 años'"
+                              (click)="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.setValue('Más de 5 años')">
+                        <div class="option-icon">
+                          <i class="material-icons">history</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Más de 5 años</h6>
+                        </div>
+                      </button>
+                    </div>
+                    <div *ngIf="formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.invalid && formularioAdopcion.get('informacionHogar.tiempoEnVivienda')?.touched" class="text-danger small">
+                      Selecciona el tiempo en tu vivienda
+                    </div>
+                  </div>
+
+                  <!-- Espacio Exterior -->
+                  <div class="mb-4">
+                    <label class="form-label">¿Tienes espacio exterior? *</label>
+                    <div class="options-grid two-columns">
+                      <button type="button" 
+                              class="option-card large"
+                              [class.active]="formularioAdopcion.get('informacionHogar.espacioExterior')?.value === true"
+                              (click)="formularioAdopcion.get('informacionHogar.espacioExterior')?.setValue(true)">
+                        <div class="option-icon">
+                          <i class="material-icons">yard</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Sí, tengo espacio exterior</h6>
+                          <p>Patio, jardín o terraza</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card large"
+                              [class.active]="formularioAdopcion.get('informacionHogar.espacioExterior')?.value === false"
+                              (click)="formularioAdopcion.get('informacionHogar.espacioExterior')?.setValue(false)">
+                        <div class="option-icon">
+                          <i class="material-icons">apartment</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>No tengo espacio exterior</h6>
+                          <p>Solo espacio interior</p>
+                        </div>
+                      </button>
+                    </div>
+                    <div *ngIf="formularioAdopcion.get('informacionHogar.espacioExterior')?.invalid && formularioAdopcion.get('informacionHogar.espacioExterior')?.touched" class="text-danger small">
+                      Indica si tienes espacio exterior
+                    </div>
+                  </div>
+
+                  <!-- Tamaño Preferido -->
+                  <div class="mb-3">
+                    <label class="form-label">Tamaño de mascota preferido *</label>
+                    <select class="form-select" formControlName="tamanoPreferido">
+                      <option value="Cualquiera">🐕 Cualquiera</option>
+                      <option value="Pequeño">🐩 Pequeño (hasta 10kg)</option>
+                      <option value="Mediano">🐕 Mediano (10-25kg)</option>
+                      <option value="Grande">🦮 Grande (25kg+)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 3: Estilo de Vida (Compatibilidad) -->
+              <div *ngIf="pasoActual === 3" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">directions_run</i>
+                  Tu Estilo de Vida
+                </h4>
+                <p class="step-subtitle">Estas preguntas nos ayudan a calcular tu compatibilidad con {{mascota?.nombre}}</p>
+
+                <div formGroupName="estiloVida">
+                  <!-- Nivel Actividad -->
+                  <div class="question-group">
+                    <label class="question-label">¿Cómo describirías tu nivel de actividad física? *</label>
+                    <div class="options-grid">
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.nivelActividad')?.value === 'Baja'"
+                              (click)="formularioAdopcion.get('estiloVida.nivelActividad')?.setValue('Baja')">
+                        <div class="option-icon">
+                          <i class="material-icons">beach_access</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Baja</h6>
+                          <p>Paseos tranquilos, vida relajada</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.nivelActividad')?.value === 'Media'"
+                              (click)="formularioAdopcion.get('estiloVida.nivelActividad')?.setValue('Media')">
+                        <div class="option-icon">
+                          <i class="material-icons">directions_walk</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Media</h6>
+                          <p>Paseos diarios, actividad moderada</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.nivelActividad')?.value === 'Alta'"
+                              (click)="formularioAdopcion.get('estiloVida.nivelActividad')?.setValue('Alta')">
+                        <div class="option-icon">
+                          <i class="material-icons">sports</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Alta</h6>
+                          <p>Deportes, caminatas largas, mucha energía</p>
+                        </div>
+                      </button>
+                    </div>
+                    <div *ngIf="formularioAdopcion.get('estiloVida.nivelActividad')?.invalid && formularioAdopcion.get('estiloVida.nivelActividad')?.touched" class="text-danger small">
+                      Selecciona tu nivel de actividad
+                    </div>
+                  </div>
+
+                  <!-- Horas en Casa -->
+                  <div class="question-group">
+                    <label class="question-label">¿Cuántas horas pasas normalmente en casa? *</label>
+                    <div class="options-grid">
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.horasEnCasa')?.value === 'Pocas'"
+                              (click)="formularioAdopcion.get('estiloVida.horasEnCasa')?.setValue('Pocas')">
+                        <div class="option-icon">
+                          <i class="material-icons">work</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Pocas</h6>
+                          <p>4-6 horas al día</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.horasEnCasa')?.value === 'Algunas'"
+                              (click)="formularioAdopcion.get('estiloVida.horasEnCasa')?.setValue('Algunas')">
+                        <div class="option-icon">
+                          <i class="material-icons">home</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Algunas</h6>
+                          <p>7-9 horas al día</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card"
+                              [class.active]="formularioAdopcion.get('estiloVida.horasEnCasa')?.value === 'Muchas'"
+                              (click)="formularioAdopcion.get('estiloVida.horasEnCasa')?.setValue('Muchas')">
+                        <div class="option-icon">
+                          <i class="material-icons">weekend</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Muchas</h6>
+                          <p>10+ horas al día</p>
+                        </div>
+                      </button>
+                    </div>
+                    <div *ngIf="formularioAdopcion.get('estiloVida.horasEnCasa')?.invalid && formularioAdopcion.get('estiloVida.horasEnCasa')?.touched" class="text-danger small">
+                      Selecciona las horas que pasas en casa
+                    </div>
+                  </div>
+
+                  <!-- Experiencia con Mascotas -->
+                  <div class="question-group">
+                    <label class="question-label">¿Qué experiencia tienes con mascotas? *</label>
+                    <div class="options-vertical">
+                      <button type="button" 
+                              class="option-card vertical"
+                              [class.active]="formularioAdopcion.get('estiloVida.experienciaMascotas')?.value === 'Ninguna'"
+                              (click)="formularioAdopcion.get('estiloVida.experienciaMascotas')?.setValue('Ninguna')">
+                        <div class="option-icon">
+                          <i class="material-icons">new_releases</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Ninguna experiencia</h6>
+                          <p>Sería mi primera mascota como adulto</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card vertical"
+                              [class.active]="formularioAdopcion.get('estiloVida.experienciaMascotas')?.value === 'Baja'"
+                              (click)="formularioAdopcion.get('estiloVida.experienciaMascotas')?.setValue('Baja')">
+                        <div class="option-icon">
+                          <i class="material-icons">star_half</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Experiencia básica</h6>
+                          <p>Tuve mascotas cuando era niño/a</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card vertical"
+                              [class.active]="formularioAdopcion.get('estiloVida.experienciaMascotas')?.value === 'Media'"
+                              (click)="formularioAdopcion.get('estiloVida.experienciaMascotas')?.setValue('Media')">
+                        <div class="option-icon">
+                          <i class="material-icons">star</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Experiencia media</h6>
+                          <p>He tenido mascotas antes como adulto</p>
+                        </div>
+                      </button>
+                      
+                      <button type="button" 
+                              class="option-card vertical"
+                              [class.active]="formularioAdopcion.get('estiloVida.experienciaMascotas')?.value === 'Alta'"
+                              (click)="formularioAdopcion.get('estiloVida.experienciaMascotas')?.setValue('Alta')">
+                        <div class="option-icon">
+                          <i class="material-icons">auto_awesome</i>
+                        </div>
+                        <div class="option-content">
+                          <h6>Alta experiencia</h6>
+                          <p>Soy experto en cuidado animal</p>
+                        </div>
+                      </button>
+                    </div>
+                    <div *ngIf="formularioAdopcion.get('estiloVida.experienciaMascotas')?.invalid && formularioAdopcion.get('estiloVida.experienciaMascotas')?.touched" class="text-danger small">
+                      Selecciona tu nivel de experiencia
+                    </div>
+                  </div>
+
+                  <!-- Entorno Familiar -->
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="question-group">
+                        <label class="question-label">¿Hay niños en tu hogar? *</label>
+                        <div class="options-grid two-columns">
+                          <button type="button" 
+                                  class="option-card large"
+                                  [class.active]="formularioAdopcion.get('estiloVida.tieneNinos')?.value === true"
+                                  (click)="formularioAdopcion.get('estiloVida.tieneNinos')?.setValue(true)">
+                            <div class="option-icon">
+                              <i class="material-icons">child_care</i>
+                            </div>
+                            <div class="option-content">
+                              <h6>Sí, hay niños</h6>
+                            </div>
+                          </button>
+                          
+                          <button type="button" 
+                                  class="option-card large"
+                                  [class.active]="formularioAdopcion.get('estiloVida.tieneNinos')?.value === false"
+                                  (click)="formularioAdopcion.get('estiloVida.tieneNinos')?.setValue(false)">
+                            <div class="option-icon">
+                              <i class="material-icons">person</i>
+                            </div>
+                            <div class="option-content">
+                              <h6>No hay niños</h6>
+                            </div>
+                          </button>
+                        </div>
+                        <div *ngIf="formularioAdopcion.get('estiloVida.tieneNinos')?.invalid && formularioAdopcion.get('estiloVida.tieneNinos')?.touched" class="text-danger small">
+                          Indica si hay niños en tu hogar
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <div class="question-group">
+                        <label class="question-label">¿Tienes otras mascotas? *</label>
+                        <div class="options-grid two-columns">
+                          <button type="button" 
+                                  class="option-card large"
+                                  [class.active]="formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.value === true"
+                                  (click)="formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.setValue(true)">
+                            <div class="option-icon">
+                              <i class="material-icons">pets</i>
+                            </div>
+                            <div class="option-content">
+                              <h6>Sí, tengo mascotas</h6>
+                            </div>
+                          </button>
+                          
+                          <button type="button" 
+                                  class="option-card large"
+                                  [class.active]="formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.value === false"
+                                  (click)="formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.setValue(false)">
+                            <div class="option-icon">
+                              <i class="material-icons">pets</i>
+                            </div>
+                            <div class="option-content">
+                              <h6>No tengo mascotas</h6>
+                            </div>
+                          </button>
+                        </div>
+                        <div *ngIf="formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.invalid && formularioAdopcion.get('estiloVida.tieneOtrasMascotas')?.touched" class="text-danger small">
+                          Indica si tienes otras mascotas
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 4: Motivación y Consentimientos -->
+              <div *ngIf="pasoActual === 4" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">favorite</i>
+                  Tu Motivación
+                </h4>
+                <p class="step-subtitle">Cuéntanos por qué quieres adoptar a {{mascota?.nombre}}</p>
+
+                <div formGroupName="motivacion">
+                  <!-- Motivo Adopción -->
+                  <div class="mb-4">
+                    <label class="form-label">¿Por qué quieres adoptar a {{mascota?.nombre}}? *</label>
+                    <textarea class="form-control" formControlName="motivoAdopcion" rows="3" 
+                              placeholder="Cuéntanos tu motivación para adoptar..."></textarea>
+                    <div *ngIf="formularioAdopcion.get('motivacion.motivoAdopcion')?.invalid && formularioAdopcion.get('motivacion.motivoAdopcion')?.touched" class="text-danger small">
+                      El motivo debe tener al menos 20 caracteres
+                    </div>
+                  </div>
+
+                  <!-- Planes de Cuidado -->
+                  <div class="mb-4">
+                    <label class="form-label">¿Qué planes de cuidado tienes para {{mascota?.nombre}}? *</label>
+                    <textarea class="form-control" formControlName="planesCuidado" rows="3"
+                              placeholder="Describe cómo planeas cuidarlo: alimentación, ejercicio, veterinario..."></textarea>
+                    <div *ngIf="formularioAdopcion.get('motivacion.planesCuidado')?.invalid && formularioAdopcion.get('motivacion.planesCuidado')?.touched" class="text-danger small">
+                      Los planes de cuidado deben tener al menos 20 caracteres
+                    </div>
+                  </div>
+
+                  <!-- Compromisos -->
+                  <div class="row mb-4">
+                    <div class="col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" formControlName="gastosVeterinarios" id="gastosVeterinarios">
+                        <label class="form-check-label" for="gastosVeterinarios">
+                          Acepto cubrir los gastos veterinarios *
+                        </label>
+                      </div>
+                      <div *ngIf="formularioAdopcion.get('motivacion.gastosVeterinarios')?.invalid && formularioAdopcion.get('motivacion.gastosVeterinarios')?.touched" class="text-danger small">
+                        Debes aceptar cubrir los gastos veterinarios
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" formControlName="compromisoTiempo" id="compromisoTiempo">
+                        <label class="form-check-label" for="compromisoTiempo">
+                          Me comprometo a dedicarle tiempo y atención *
+                        </label>
+                      </div>
+                      <div *ngIf="formularioAdopcion.get('motivacion.compromisoTiempo')?.invalid && formularioAdopcion.get('motivacion.compromisoTiempo')?.touched" class="text-danger small">
+                        Debes aceptar el compromiso de tiempo
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Consentimientos -->
+                <div formGroupName="consentimientos">
+                  <div class="card border-primary mb-4">
+                    <div class="card-header bg-primary text-white">
+                      <i class="material-icons align-middle me-2">security</i>
+                      <strong>Protección de Datos Personales</strong>
+                    </div>
+                    <div class="card-body">
+                      <div class="legal-section mb-3">
+                        <p class="small text-muted">
+                          En cumplimiento de la <strong>Ley N° 29733</strong> de Protección de Datos Personales, 
+                          le informamos sobre el tratamiento de su información:
+                        </p>
+
+                        <div class="legal-details">
+                          <h6 class="mb-2">Finalidad del tratamiento:</h6>
+                          <ul class="small text-muted">
+                            <li>Gestionar su solicitud de adopción</li>
+                            <li>Evaluar compatibilidad con la mascota</li>
+                            <li>Mantener comunicación sobre el proceso</li>
+                            <li>Cumplir con obligaciones legales</li>
+                          </ul>
+                        </div>
+                      </div>
+
+                      <!-- Checkbox de Consentimiento -->
+                      <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" formControlName="privacidad" id="privacidad">
+                        <label class="form-check-label" for="privacidad">
+                          <strong>Doy mi consentimiento para el tratamiento de mis datos *</strong><br>
+                          <small class="text-muted">
+                            Acepto que mis datos sean utilizados según lo establecido en la Ley de Protección de Datos Personales.
+                          </small>
+                        </label>
+                      </div>
+                      <div *ngIf="formularioAdopcion.get('consentimientos.privacidad')?.invalid && formularioAdopcion.get('consentimientos.privacidad')?.touched" class="text-danger small">
+                        Debe aceptar el consentimiento para continuar
+                      </div>
+
+                      <!-- Checkbox de Comunicaciones (Opcional) -->
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" formControlName="comunicaciones" id="comunicaciones">
+                        <label class="form-check-label" for="comunicaciones">
+                          <small class="text-muted">
+                            Deseo recibir información sobre otros procesos de adopción (opcional)
+                          </small>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <!-- Resumen Compatibilidad -->
+                <div class="card border-success" *ngIf="compatibilidadCalculada">
+                  <div class="card-header bg-success text-white">
+                    <i class="material-icons align-middle me-2">insights</i>
+                    Compatibilidad Calculada
+                  </div>
+                  <div class="card-body text-center">
+                    <h3 class="text-success">{{compatibilidad}}%</h3>
+                    <h5 class="card-title">{{perfilMatch}}</h5>
+                    <p class="card-text">
+                      Basado en tus respuestas, tienes <strong>{{compatibilidad}}% de compatibilidad</strong> con {{mascota?.nombre}}.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <div class="form-navigation">
+                <div class="navigation-buttons">
+                  <button type="button" 
+                          class="btn btn-secondary"
+                          (click)="pasoAnterior()"
+                          *ngIf="pasoActual > 1"
+                          style="background-color: #64BABE; border: none; border-radius: 25px; padding: 12px 30px;">
+                    <i class="material-icons align-middle me-2">arrow_back</i>
+                    Anterior
+                  </button>
+                  
+                  <button type="button" 
+                          class="btn btn-primary"
+                          (click)="siguientePaso()"
+                          *ngIf="pasoActual < totalPasos"
+                          [disabled]="!esPasoValido(pasoActual)"
+                          style="background-color: #085979; border: none; border-radius: 25px; padding: 12px 30px;">
+                    Siguiente
+                    <i class="material-icons align-middle ms-2">arrow_forward</i>
+                  </button>
+                  
+                  <button type="submit"
+                          class="btn btn-success"
+                          *ngIf="pasoActual === totalPasos"
+                          [disabled]="loading || !formularioAdopcion.valid"
+                          style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%); border: none; border-radius: 25px; padding: 15px 40px; font-weight: 600;">
+                    <i class="material-icons align-middle me-2" *ngIf="!loading">send</i>
+                    <i class="material-icons align-middle me-2" *ngIf="loading">hourglass_empty</i>
+                    {{ loading ? 'Enviando solicitud...' : 'Enviar Solicitud de Adopción' }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

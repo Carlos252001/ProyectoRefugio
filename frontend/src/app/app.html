@@ -1,0 +1,69 @@
+<nav class="navbar navbar-expand-lg" style="background-color: #085979; box-shadow: 0 4px 12px rgba(8, 89, 121, 0.15); padding: 1rem 0;">
+  <div class="container">
+    <!-- Logo/Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" 
+       [routerLink]="['/']" 
+       style="color: white; font-size: 1.5rem; text-decoration: none;">
+      <i class="material-icons me-2" style="font-size: 2rem;">pets</i>
+      Refugio Corazones Peludos
+    </a>
+
+    <!-- Botón para móvil -->
+    <button class="navbar-toggler" 
+            type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav"
+            style="border: 2px solid #64BABE; color: #64BABE;">
+      <i class="material-icons">menu</i>
+    </button>
+
+    <!-- Menú de navegación -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="navbar-nav gap-2">
+        <!-- Botón Inicio -->
+        <a class="btn nav-link position-relative d-flex align-items-center"
+           [routerLink]="['/']"
+           style="background-color: transparent; 
+                  color: white; 
+                  border: 2px solid #64BABE; 
+                  border-radius: 25px; 
+                  padding: 8px 20px;
+                  font-weight: 500;
+                  transition: all 0.3s ease;
+                  text-decoration: none;">
+          <i class="material-icons me-2" style="font-size: 1.2rem;">home</i>
+          Inicio
+          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                style="display: none;">
+          </span>
+        </a>
+
+        <!-- Botón Administrar -->
+        <a class="btn nav-link position-relative d-flex align-items-center"
+           [routerLink]="['/login']"
+           style="background-color: #64BABE; 
+                  color: white; 
+                  border: 2px solid #64BABE; 
+                  border-radius: 25px; 
+                  padding: 8px 20px;
+                  font-weight: 500;
+                  transition: all 0.3s ease;
+                  text-decoration: none;">
+          <i class="material-icons me-2" style="font-size: 1.2rem;">admin_panel_settings</i>
+          Administrar
+          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"
+                style="display: none;">
+          </span>
+        </a>
+
+        <!-- Indicador de página activa (opcional) -->
+        <div class="nav-indicator" style="position: absolute; bottom: -8px; height: 3px; background: #F3505A; border-radius: 2px; transition: all 0.3s ease;"></div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido principal -->
+<div class="container-fluid p-0">
+  <router-outlet></router-outlet>
+</div>

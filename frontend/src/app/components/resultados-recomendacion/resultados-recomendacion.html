@@ -1,0 +1,321 @@
+<div class="container-fluid py-5" style="background: #ECEBEA; min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Header atractivo -->
+    <div class="text-center mb-5">
+      <div class="resultados-header">
+        <i class="material-icons header-icon" style="color: #085979;">auto_awesome</i>
+        <h1 class="display-5 fw-bold mb-3" style="color: #343434;">
+          ¡Encontramos tus <span style="color: #F3505A;">Matches Perfectos</span>!
+        </h1>
+        <p class="lead mb-4" style="color: #343434; max-width: 700px; margin: 0 auto;">
+          Basado en tus preferencias, estos peluditos tienen <strong style="color: #085979;">alta compatibilidad</strong> contigo
+        </p>
+        
+        <!-- Estadísticas mejoradas -->
+        <div *ngIf="resultados" class="estadisticas-container">
+          <div class="row justify-content-center g-4">
+            <div class="col-md-3 col-6">
+              <div class="stat-card" style="border-left: 4px solid #085979;">
+                <i class="material-icons" style="color: #085979;">pets</i>
+                <div class="stat-number" style="color: #343434;" >{{resultados.estadisticas.totalMascotasDisponibles}}</div>
+                <div class="stat-label" style="color: #343434;" >Disponibles</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card" style="border-left: 4px solid #F3505A;">
+                <i class="material-icons" style="color: #F3505A;">recommend</i>
+                <div class="stat-number" style="color: #343434;" >{{resultados.estadisticas.recomendacionesEncontradas}}</div>
+                <div class="stat-label" style="color: #343434;" >Recomendados</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card" style="border-left: 4px solid #DA251C;">
+                <i class="material-icons" style="color: #DA251C;">star</i>
+                <div class="stat-number" style="color: #343434;" >{{resultados.estadisticas.mejorCompatibilidad}}%</div>
+                <div class="stat-label" style="color: #343434;" >Mejor Match</div>
+              </div>
+            </div>
+            <div class="col-md-3 col-6">
+              <div class="stat-card" style="border-left: 4px solid #64BABE;">
+                <i class="material-icons" style="color: #64BABE;">insights</i>
+                <div class="stat-text" style="color: #343434;" >{{resultados.estadisticas.rangoCompatibilidad}}</div>
+                <div class="stat-label" style="color: #343434;" >Rango</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container text-center py-5">
+      <div class="spinner-border" style="color: #085979;"></div>
+      <p class="mt-3" style="color: #343434;">Analizando tu compatibilidad...</p>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && error" class="error-container text-center py-5">
+      <i class="material-icons" style="font-size: 4rem; color: #F3505A;">error_outline</i>
+      <h4 style="color: #343434; margin-top: 1rem;">{{error}}</h4>
+      <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+        <button class="btn btn-primary" (click)="volverAFormulario()"
+                style="background: #085979; color: white; border: none; border-radius: 25px; padding: 12px 30px;">
+          Volver al Formulario
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid de Recomendaciones -->
+    <div *ngIf="!loading && resultados" class="recomendaciones-container">
+      
+      <!-- Cards de Recomendación -->
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" *ngFor="let rec of resultados.recomendaciones">
+          <div class="card recomendacion-card border-0 shadow-lg h-100"
+               [style.border-left]="'5px solid ' + getColorPorCompatibilidad(rec.compatibilidad)">
+            
+            <!-- Header con imagen -->
+            <div class="card-header-recomendacion position-relative">
+              <img [src]="rec.mascota.imagenURL || 'assets/img/default-pet.jpg'" 
+                   class="card-img-top mascota-imagen" 
+                   alt="{{rec.mascota.nombre}}"
+                   (error)="rec.mascota.imagenURL = 'assets/img/default-pet.jpg'">
+              
+              <!-- Badge de Compatibilidad -->
+              <div class="compatibilidad-badge" [ngClass]="getBadgeColor(rec.compatibilidad)">
+                <span class="porcentaje">{{rec.compatibilidad}}%</span>
+                <span class="match-type">{{rec.perfilMatch.tipo}}</span>
+              </div>
+            </div>
+
+            <!-- Body de la Card -->
+            <div class="card-body d-flex flex-column">
+              
+              <!-- Información Principal -->
+              <div class="mascota-info mb-3">
+                <h4 class="mascota-nombre" style="color: #343434;">{{rec.mascota.nombre}}</h4>
+                <div class="mascota-details">
+                  <span class="detail-item" style="background-color: #ECEBEA; color: #343434;">
+                    <i class="material-icons" style="color: #64BABE;">cake</i>
+                    {{rec.mascota.edad}} años
+                  </span>
+                  <span class="detail-item" style="background-color: #ECEBEA; color: #343434;">
+                    <i class="material-icons" style="color: #F3505A;">female</i>
+                    {{rec.mascota.sexo}}
+                  </span>
+                  <span class="detail-item" style="background-color: #ECEBEA; color: #343434;">
+                    <i class="material-icons" style="color: #085979;">straighten</i>
+                    {{rec.mascota.tamano}}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Mensaje del Perfil -->
+              <div class="perfil-message mb-3">
+                <p class="match-mensaje" [style.color]="getColorPorCompatibilidad(rec.compatibilidad)">
+                  <i class="material-icons align-middle me-1">psychology</i>
+                  {{rec.perfilMatch.mensaje}}
+                </p>
+              </div>
+
+              <!-- Resumen de Explicaciones -->
+              <div class="explicaciones-resumen flex-grow-1">
+                
+                <!-- Puntos Fuertes (TODOS) -->
+                <div class="puntos-resumen mb-3" *ngIf="rec.explicacion.puntosFuertes.length > 0">
+                  <h6 style="color: #085979; font-weight: 600;">
+                    <i class="material-icons align-middle me-1" style="font-size: 18px;">thumb_up</i>
+                    Puntos Fuertes
+                  </h6>
+                  <ul class="lista-puntos">
+                    <li *ngFor="let punto of rec.explicacion.puntosFuertes" 
+                        style="color: #343434; font-size: 0.9rem;">
+                      {{punto}}
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Consideraciones (TODAS) -->
+                <div class="consideraciones-resumen mb-3" *ngIf="rec.explicacion.consideraciones.length > 0">
+                  <h6 style="color: #DA251C; font-weight: 600;">
+                    <i class="material-icons align-middle me-1" style="font-size: 18px;">info</i>
+                    A Considerar
+                  </h6>
+                  <ul class="lista-puntos">
+                    <li *ngFor="let consideracion of rec.explicacion.consideraciones" 
+                        style="color: #343434; font-size: 0.9rem;">
+                      {{consideracion}}
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Recomendaciones (TODAS) -->
+                <div class="recomendaciones-resumen mb-3" *ngIf="rec.explicacion.recomendaciones.length > 0">
+                  <h6 style="color: #64BABE; font-weight: 600;">
+                    <i class="material-icons align-middle me-1" style="font-size: 18px;">lightbulb</i>
+                    Recomendaciones
+                  </h6>
+                  <ul class="lista-puntos">
+                    <li *ngFor="let recomendacion of rec.explicacion.recomendaciones" 
+                        style="color: #343434; font-size: 0.9rem;">
+                      {{recomendacion}}
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+
+              <!-- Botones de Acción -->
+              <div class="acciones-mascota mt-auto pt-3">
+                <div class="d-flex gap-2">
+                  <button class="btn btn-detalles flex-fill"
+                          (click)="seleccionarMascota(rec)"
+                          style="background-color: #64BABE; color: white; border: none; border-radius: 10px; padding: 10px;">
+                    <i class="material-icons align-middle me-1">visibility</i>
+                    Ver Análisis Completo
+                  </button>
+                  <a [routerLink]="['/formulario-adopcion', rec.mascota._id]" 
+                     class="btn btn-adoptar flex-fill"
+                     style="background: #F3505A; color: white; border: none; border-radius: 10px; padding: 10px;">
+                    <i class="material-icons align-middle me-1">favorite</i>
+                    Adoptar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sin resultados -->
+      <div *ngIf="resultados.recomendaciones.length === 0" class="text-center py-5">
+        <i class="material-icons" style="font-size: 4rem; color: #F3505A;">search_off</i>
+        <h4 style="color: #343434; margin-top: 1rem;">No encontramos matches perfectos</h4>
+        <div class="d-flex gap-3 justify-content-center flex-wrap mt-4">
+          <button class="btn btn-primary" (click)="volverAFormulario()"
+                  style="background: #085979; color: white; border: none; border-radius: 25px; padding: 12px 30px;">
+            Ajustar Preferencias
+          </button>
+          <button class="btn btn-secondary" (click)="explorarMasMascotas()"
+                  style="background-color: #64BABE; color: white; border: none; border-radius: 25px; padding: 12px 30px;">
+            Explorar Todos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Análisis Completo -->
+    <div *ngIf="mascotaSeleccionada" class="modal-detalles-overlay" (click)="mascotaSeleccionada = null">
+      <div class="modal-detalles-content" (click)="$event.stopImmediatePropagation()">
+        
+        <!-- Header -->
+        <div class="modal-header" [style.background-color]="getColorPorCompatibilidad(mascotaSeleccionada.compatibilidad)">
+          <div class="d-flex align-items-center w-100">
+            <img [src]="mascotaSeleccionada.mascota.imagenURL || 'assets/img/default-pet.jpg'" 
+                 class="modal-pet-image me-3"
+                 alt="{{mascotaSeleccionada.mascota.nombre}}">
+            <div class="flex-grow-1">
+              <h5 class="modal-title text-white mb-1">{{mascotaSeleccionada.mascota.nombre}}</h5>
+              <div class="text-white-50 small">
+                {{mascotaSeleccionada.mascota.edad}} años • {{mascotaSeleccionada.mascota.sexo}} • {{mascotaSeleccionada.mascota.tamano}}
+              </div>
+            </div>
+            <div class="text-end">
+              <div class="modal-compatibilidad-badge large">{{mascotaSeleccionada.compatibilidad}}%</div>
+              <div class="text-white-50 small">{{mascotaSeleccionada.perfilMatch.tipo}}</div>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" (click)="mascotaSeleccionada = null"></button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="modal-tabs">
+          <nav>
+            <div class="nav nav-tabs">
+              <button class="nav-link" [class.active]="seccionActiva === 'puntosFuertes'" 
+                      (click)="cambiarSeccion('puntosFuertes')">
+                <i class="material-icons me-1">thumb_up</i>
+                Puntos Fuertes ({{mascotaSeleccionada.explicacion.puntosFuertes.length}})
+              </button>
+              <button class="nav-link" [class.active]="seccionActiva === 'consideraciones'" 
+                      (click)="cambiarSeccion('consideraciones')">
+                <i class="material-icons me-1">info</i>
+                Consideraciones ({{mascotaSeleccionada.explicacion.consideraciones.length}})
+              </button>
+              <button class="nav-link" [class.active]="seccionActiva === 'recomendaciones'" 
+                      (click)="cambiarSeccion('recomendaciones')">
+                <i class="material-icons me-1">lightbulb</i>
+                Recomendaciones ({{mascotaSeleccionada.explicacion.recomendaciones.length}})
+              </button>
+            </div>
+          </nav>
+        </div>
+
+        <!-- Contenido -->
+        <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+          
+          <!-- Puntos Fuertes -->
+          <div *ngIf="seccionActiva === 'puntosFuertes'">
+            <div *ngIf="mascotaSeleccionada.explicacion.puntosFuertes.length > 0; else noPuntos">
+              <ul class="modal-list positive">
+                <li *ngFor="let punto of mascotaSeleccionada.explicacion.puntosFuertes">
+                  <i class="material-icons">check_circle</i>
+                  <span>{{punto}}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Consideraciones -->
+          <div *ngIf="seccionActiva === 'consideraciones'">
+            <div *ngIf="mascotaSeleccionada.explicacion.consideraciones.length > 0; else noConsideraciones">
+              <ul class="modal-list warning">
+                <li *ngFor="let consideracion of mascotaSeleccionada.explicacion.consideraciones">
+                  <i class="material-icons">info</i>
+                  <span>{{consideracion}}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Recomendaciones -->
+          <div *ngIf="seccionActiva === 'recomendaciones'">
+            <div *ngIf="mascotaSeleccionada.explicacion.recomendaciones.length > 0; else noRecomendaciones">
+              <ul class="modal-list info">
+                <li *ngFor="let recomendacion of mascotaSeleccionada.explicacion.recomendaciones">
+                  <i class="material-icons">lightbulb</i>
+                  <span>{{recomendacion}}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <ng-template #noPuntos>
+            <p class="text-muted text-center py-4">No se identificaron puntos fuertes específicos.</p>
+          </ng-template>
+          <ng-template #noConsideraciones>
+            <p class="text-muted text-center py-4">No se identificaron consideraciones específicas.</p>
+          </ng-template>
+          <ng-template #noRecomendaciones>
+            <p class="text-muted text-center py-4">No hay recomendaciones específicas.</p>
+          </ng-template>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="mascotaSeleccionada = null">Cerrar</button>
+          <a [routerLink]="['/formulario-adopcion', mascotaSeleccionada.mascota._id]" 
+             class="btn btn-primary"
+             style="background-color: #F3505A; border: none;"
+             (click)="mascotaSeleccionada = null">
+            Iniciar Adopción
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

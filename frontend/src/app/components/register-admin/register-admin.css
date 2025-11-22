@@ -1,0 +1,33 @@
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.form-control:focus {
+  border-color: #64BABE;
+  box-shadow: 0 0 0 0.2rem rgba(100, 186, 190, 0.25);
+}
+
+.btn:disabled {
+  background-color: #6c757d !important;
+  cursor: not-allowed;
+}
+
+.alert {
+  border: none;
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.alert-danger {
+  color: #DA251C;
+  background-color: rgba(218, 37, 28, 0.05);
+}
+
+.alert-success {
+  color: #085979;
+  background-color: rgba(100, 186, 190, 0.1);
+}

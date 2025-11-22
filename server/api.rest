@@ -1,0 +1,257 @@
+###
+
+GET http://localhost:4000/api/mascotas
+
+### 2. CREAR MASCOTA - DATOS VÁLIDOS 
+POST http://localhost:4000/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Choco",
+  "edad": 2,
+  "tamano": "Mediano",
+  "sexo": "Macho",
+  "raza": "Labrador",
+  "historia": "Rescatado de un puente, muy docil",
+  "estado": "Disponible",
+  "fecha_ingreso": "2023-10-04",
+  "energia": "Alta",
+  "vacunado": true,
+  "soc_ninos": true,
+  "soc_animales": true,
+  "imagenURL": "https://cdn.pixabay.com/photo/2016/03/27/22/16/dog-1284307_960_720.jpg"
+}
+
+### 3. CREAR MASCOTA - MÍNIMO DE CAMPOS OBLIGATORIOS
+POST http://localhost:4000/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Xi",
+  "edad": -3,
+  "tamano": "Pequeño",
+  "sexo": "Hembra"
+}
+
+### 4. TEST SIMPLIFICADO (sin caracteres especiales)
+POST http://localhost:4000/api/mascotas
+Content-Type: application/json
+
+{
+  "nombre": "A",
+  "edad": 5,
+  "tamano": "Enorme",
+  "sexo": "Maco",
+  "energia": "Mdia",
+  "vacunado": true,
+  "soc_ninos": true,
+  "soc_animales": true
+}
+
+###
+
+GET http://localhost:4000/api/mascotas/68e559460c85497d1f37c180
+
+###
+
+DELETE http://localhost:4000/api/mascotas/68e846832a2196d93f774cf2
+
+###
+
+PUT http://localhost:4000/api/mascotas/68df57f3080b941dce8808b6
+Content-Type: application/json
+
+{ 
+ "edad": 4,
+  "estado": "Disponible"
+}
+
+### Mostrar Recomendaciones
+
+POST http://localhost:4000/api/preferencias/recomendar
+Content-Type: application/json
+
+{
+  "nivelActividad": "Media",
+  "horasEnCasa": "Algunas",
+  "espacioDisponible": "Mediano",
+  "tieneNinos": true,
+  "tieneOtrasMascotas": false,
+  "experienciaMascotas": "Media",
+  "tamanoPreferido": "Mediano",
+  "energiaPreferida": "Media", 
+  "edadPreferida": "Cualquiera",
+  "sexoPreferido": "Cualquiera",
+  "tipoVivienda": "Apartamento"
+}
+
+
+### Crear Formulario de Adopcion
+
+POST http://localhost:4000/api/formulariosAdopcion/
+Content-Type: application/json
+
+{
+  "mascotaId": "68e8472e2a2196d93f774cf7",
+  "datosPersonales": {
+    "nombres": "Carlos",
+    "apellidos": "Rodríguez Pérez",
+    "tipoDocumento": "DNI",
+    "numeroDocumento": "76543210",
+    "email": "carlos.rodriguez.test@example.com",
+    "telefono": "912345678",
+    "direccion": "Calle Ejemplo 456, Urb. Modelo",
+    "distrito": "San Isidro",
+    "ciudad": "Lima"
+  },
+  "informacionHogar": {
+    "tipoVivienda": "Apartamento",
+    "tipoTenencia": "Alquilada",
+    "tiempoEnVivienda": "1-3 años",
+    "espacioExterior": false,
+    "tamanoPreferido": "Mediano"
+  },
+  "estiloVida": {
+    "nivelActividad": "Baja",
+    "horasEnCasa": "Muchas",
+    "experienciaMascotas": "Alta",
+    "tieneNinos": false,
+    "tieneOtrasMascotas": true
+  },
+  "motivacion": {
+    "motivoAdopcion": "Busco un compañero tranquilo como Bruno para mi departamento. Tengo experiencia con mascotas.",
+    "planesCuidado": "Paseos diarios, alimentación especializada y atención veterinaria preventiva.",
+    "gastosVeterinarios": true,
+    "compromisoTiempo": true
+  },
+  "consentimientos": {
+    "privacidad": true,
+    "comunicaciones": false
+  }
+}
+
+### Obtener todos los formularios
+
+GET http://localhost:4000/api/formulariosAdopcion
+
+
+### Estadística
+
+GET http://localhost:4000/api/formulariosAdopcion/estadisticas
+
+### Obtener por id
+
+GET http://localhost:4000/api/formulariosAdopcion/68f2802a9b172e4604a57aeb
+
+### Cambio de estado de Pendiente a En Revesion
+
+GET http://localhost:4000/api/formulariosAdopcion/690a853efd7571f6926bf35e
+
+### Aprobar formulario
+
+POST http://localhost:4000/api/formulariosAdopcion/690a853efd7571f6926bf35e/aprobar
+Content-Type: application/json
+
+{
+  "observaciones": "Formulario aprobado - Excelente compatibilidad con Bruno"
+}
+
+### Obtener datos para Whatsapp
+
+GET http://localhost:4000/api/formulariosAdopcion/690a853efd7571f6926bf35e/whatsapp
+
+### Marcar como detectado
+
+POST http://localhost:4000/api/formulariosAdopcion/690a853efd7571f6926bf35e/contactar
+
+### Finalizar Adopción
+
+POST http://localhost:4000/api/formulariosAdopcion/690a853efd7571f6926bf35e/finalizar
+
+### Obtener Adoptante por ID
+
+GET http://localhost:4000/api/formulariosAdopcion/adoptantes/12345678
+
+### Prueba de login de admin
+
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### Registro de Administrador
+
+POST http://localhost:4000/api/auth/register-admin
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTBkNzc4OTA5YTY0N2Q1YmM3YTg0OGMiLCJ1c2VybmFtZSI6ImFkbWluIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzYzMDkwODQwLCJleHAiOjE3NjMwOTE3NDB9.3etgHzTcc1ejMTRYmebVQIUuHET2M9LosVBiT9VbLlA
+
+{
+  "username": "admin1",
+  "password": "password1"
+}
+
+### Crear Donacion
+
+POST http://localhost:4000/api/donaciones
+Content-Type: application/json
+
+{
+  "nombre": "Juan",
+  "apellido": "Pérez",
+  "telefono": "987654321",
+  "monto": 100,
+  "metodo_pago": "Yape",
+  "numero_operacion": "YAPE123456",
+  "tipo": "donacion",
+  "destino": "refugio",
+  "fecha_donacion": "2024-01-15",
+  "administrador_registro": "admin"
+}
+
+
+### Crear Apadrinamiento
+
+POST http://localhost:4000/api/donaciones
+Content-Type: application/json
+
+{
+  "nombre": "María",
+  "apellido": "Gómez",
+  "telefono": "987654322",
+  "monto": 50,
+  "metodo_pago": "PayPal",
+  "numero_operacion": "PP123456",
+  "tipo": "apadrinamiento",
+  "destino": "Max",
+  "fecha_donacion": "2025-10-13",
+  "administrador_registro": "admin1"
+}
+
+### GET Donaciones
+
+GET http://localhost:4000/api/donaciones
+
+### Eliminar doancion
+
+DELETE http://localhost:4000/api/donaciones/69183dc5a404381d2ca2f403
+
+### Get estadisticas
+
+GET http://localhost:4000/api/donaciones/estadisticas
+
+
+### Get recordatorios
+
+GET http://localhost:4000/api/donaciones/recordatorios
+
+### Edit 
+
+PUT http://localhost:4000/api/donaciones/69183e38dd23e8a56c88d062
+Content-Type: application/json
+
+{
+  "fecha_donacion": "2025-09-10T10:30:00.000Z"
+}

@@ -1,0 +1,105 @@
+/* Estilos para el modal de consentimiento */
+.modal-backdrop {
+  z-index: 1040;
+}
+
+.modal-content {
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para las tarjetas de métodos de pago */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Estilos para los botones */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para los íconos de materiales */
+.material-icons {
+  vertical-align: middle;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 20px;
+  }
+  
+  .display-5 {
+    font-size: 2rem;
+  }
+  
+  .btn-lg {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+  
+  .card-body {
+    padding: 1.5rem !important;
+  }
+}
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content {
+  animation: fadeIn 0.3s ease;
+}
+
+/* Estilos para los badges */
+.badge {
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Estilos para los QR codes */
+img[alt*="QR"] {
+  transition: transform 0.3s ease;
+}
+
+img[alt*="QR"]:hover {
+  transform: scale(1.05);
+}
+
+/* Mejoras de accesibilidad */
+.btn:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(8, 89, 121, 0.25);
+}
+
+/* Scroll personalizado para el modal */
+.modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: #64BABE;
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: #085979;
+}

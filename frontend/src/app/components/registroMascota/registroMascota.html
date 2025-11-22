@@ -1,0 +1,310 @@
+<div class="container mt-4">
+  <!-- Botones de navegación -->
+  <div class="d-flex justify-content-end mb-3 gap-2">
+    <a [routerLink]="['/admin/formularios']" class="btn btn-outline-secondary" 
+       style="border-color: #085979; color: #085979;">
+      <i class="material-icons align-middle">assignment</i> Ver formularios
+    </a>
+    <a [routerLink]="['/admin/gestion-donaciones']" class="btn btn-outline-warning"
+       style="border-color: #64BABE; color: #64BABE;">
+      <i class="material-icons align-middle">volunteer_activism</i> Ver donaciones
+    </a>
+    <a [routerLink]="['/admin/register-admin']" class="btn btn-outline-info"
+       style="border-color: #64BABE; color: #64BABE;">
+       <i class="material-icons align-middle">person_add</i> Registrar Admin
+    </a>
+    
+    <!-- Botón de Cerrar Sesión -->
+    <button class="btn btn-outline-danger" (click)="logout()"
+            style="border-color: #F3505A; color: #F3505A;">
+      <i class="material-icons align-middle">logout</i> Cerrar Sesión
+    </button>
+  </div>
+
+  <!-- Formulario de registros -->
+  <div class="card shadow-sm mb-4 border-0" style="background-color: #ECEBEA; border-radius: 15px;">
+    <div class="card-header text-center border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+      <h4 class="mb-0">Registro de Peluditos</h4>
+    </div>
+    <div class="card-body p-4">
+      <form #mascotaForm="ngForm" (ngSubmit)="addMascota(mascotaForm)">
+        <input type="hidden" name="_id" [(ngModel)]="registroMascotaService.selectedMascota._id" />
+
+        <div class="row">
+          <!-- Columna Izquierda -->
+          <div class="col-md-6">
+            <!-- Información general -->
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #343434; box-shadow: 0 2px 8px rgba(52, 52, 52, 0.1);">
+              <h5 class="mb-3" style="color: #343434;">
+                <i class="material-icons align-middle">pets</i> Información general
+              </h5>
+              <div class="row g-2 align-items-end">
+                <!-- Fila 1: Nombre completo -->
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="color: #343434;">Nombre</label>
+                  <input type="text" class="form-control" name="nombre" placeholder="Nombre" 
+                    [(ngModel)]="registroMascotaService.selectedMascota.nombre" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                
+                <!-- Fila 2: Sexo y Edad alineados -->
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Sexo</label>
+                  <select class="form-control" name="sexo" [(ngModel)]="registroMascotaService.selectedMascota.sexo" required
+                          style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="">Seleccionar</option>
+                    <option value="Macho">Macho</option>
+                    <option value="Hembra">Hembra</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Edad</label>
+                  <input type="number" class="form-control" name="edad" placeholder="Edad en años" 
+                    [(ngModel)]="registroMascotaService.selectedMascota.edad" step="0.5" min="0" required 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                
+                <!-- Fila 3: Raza y Tamaño alineados -->
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Raza</label>
+                  <input type="text" class="form-control" name="raza" placeholder="Raza" 
+                    [(ngModel)]="registroMascotaService.selectedMascota.raza" 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #343434;">Tamaño</label>
+                  <select class="form-control" name="tamano" [(ngModel)]="registroMascotaService.selectedMascota.tamano" required
+                          style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="">Seleccionar</option>
+                    <option value="Pequeño">Pequeño</option>
+                    <option value="Mediano">Mediano</option>
+                    <option value="Grande">Grande</option>
+                  </select>
+                </div>
+                
+                <!-- Fila 4: URL de Foto -->
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="color: #343434;">URL de Foto</label>
+                  <input type="text" class="form-control" name="imagenURL" placeholder="URL de la imagen"
+                    [(ngModel)]="registroMascotaService.selectedMascota.imagenURL" 
+                    style="border-color: #64BABE; background-color: #fafafa;" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Línea divisoria entre secciones -->
+            <div class="my-4" style="border-top: 2px dashed #64BABE; opacity: 0.7;"></div>
+
+            <!-- Salud y características -->
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #F3505A; box-shadow: 0 2px 8px rgba(243, 80, 90, 0.1);">
+              <h5 class="mb-3" style="color: #F3505A;">
+                <i class="material-icons align-middle">favorite</i> Salud y características
+              </h5>
+              <div class="row g-2 align-items-end">
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Estado</label>
+                  <select class="form-control" name="estado" [(ngModel)]="registroMascotaService.selectedMascota.estado"
+                          style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="Disponible">Disponible</option>
+                    <option value="Adoptado">Adoptado</option>
+                    <option value="En proceso">EnProceso</option>
+                    <option value="En cuarentena">Cuarentena</option>
+                    <option value="En tratamiento">Tratamiento</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label class="form-label fw-semibold" style="color: #F3505A;">Energía</label>
+                  <select class="form-control" name="energia" [(ngModel)]="registroMascotaService.selectedMascota.energia"
+                          style="border-color: #64BABE; background-color: #fafafa;">
+                    <option value="Alta">Alta</option>
+                    <option value="Media">Media</option>
+                    <option value="Baja">Baja</option>
+                  </select>
+                </div>
+                <div class="col-12 mt-3">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="vacunado" 
+                      [(ngModel)]="registroMascotaService.selectedMascota.vacunado" id="checkVacunado" 
+                      style="border-color: #F3505A;" />
+                    <label class="form-check-label fw-semibold" for="checkVacunado" style="color: #F3505A;">¿Está vacunado?</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha -->
+          <div class="col-md-6">
+            <!-- Historia -->
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #085979; box-shadow: 0 2px 8px rgba(8, 89, 121, 0.1);">
+              <h5 class="mb-3" style="color: #085979;">
+                <i class="material-icons align-middle">history_edu</i> Historia
+              </h5>
+              <div class="row g-2">
+                <div class="col-12">
+                  <label class="form-label fw-semibold" style="color: #085979;">Historia del peludito</label>
+                  <textarea class="form-control" name="historia" rows="8" placeholder="Cuéntanos la historia de esta mascota..."
+                    [(ngModel)]="registroMascotaService.selectedMascota.historia"
+                    style="border-color: #64BABE; background-color: #fafafa;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Línea divisoria entre secciones -->
+            <div class="my-4" style="border-top: 2px dashed #64BABE; opacity: 0.7;"></div>
+
+            <!-- Compatibilidad Social -->
+            <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #F3505A; box-shadow: 0 2px 8px rgba(243, 80, 90, 0.1);">
+              <h5 class="mb-3" style="color: #F3505A;">
+                <i class="material-icons align-middle">group</i> Compatibilidad Social
+              </h5>
+              <div class="row g-2">
+                <div class="col-12">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="soc_ninos" 
+                      [(ngModel)]="registroMascotaService.selectedMascota.soc_ninos" id="checkNinos" 
+                      style="border-color: #F3505A;" />
+                    <label class="form-check-label fw-semibold" for="checkNinos" style="color: #F3505A;">¿Se lleva con niños?</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input type="checkbox" class="form-check-input" name="soc_animales" 
+                      [(ngModel)]="registroMascotaService.selectedMascota.soc_animales" id="checkAnimales" 
+                      style="border-color: #F3505A;" />
+                    <label class="form-check-label fw-semibold" for="checkAnimales" style="color: #F3505A;">¿Se lleva con otros peluditos?</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="mt-5 pt-3">
+              <div class="d-flex justify-content-center gap-3">
+                <button class="btn px-4 py-2" type="button" (click)="resetForm(mascotaForm)" 
+                        style="border-radius: 25px; background-color: #64BABE; color: white; border: none; box-shadow: 0 2px 6px rgba(100, 186, 190, 0.3);">
+                  <i class="material-icons align-middle">clear</i> Limpiar
+                </button>
+                <button class="btn px-4 py-2" type="submit" [disabled]="!mascotaForm.valid" 
+                        style="background-color: #085979; color: white; border: none; border-radius: 25px; box-shadow: 0 2px 6px rgba(8, 89, 121, 0.3);">
+                  <i class="material-icons align-middle">pets</i> Registrar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🐾 Tabla de mascotas registradas -->
+  <div class="card shadow-sm border-0" style="background-color: #ECEBEA; border-radius: 15px;">
+    <div class="card-header text-center border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+      <h4 class="mb-0">Peluditos Registrados</h4>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" style="background-color: rgba(255, 255, 255, 0.98);">
+          <thead class="text-center" style="background-color: #085979; color: white;">
+            <tr>
+              <th style="border-radius: 8px 0 0 0;">Foto</th>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Sexo</th>
+              <th>Tamaño</th>
+              <th>Raza</th>
+              <th>Estado</th>
+              <th>Vacunado</th>
+              <th>Niños</th>
+              <th>Otros Animales</th>
+              <th>Historia</th>
+              <th style="border-radius: 0 8px 0 0;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="text-center">
+            <tr *ngFor="let mascota of registroMascotaService.mascotas; let i = index" 
+                [style.background-color]="i % 2 === 0 ? 'rgba(255, 255, 255, 0.98)' : 'rgba(236, 235, 234, 0.7)'">
+              <td>
+                <div class="d-flex justify-content-center">
+                  <img [src]="mascota.imagenURL || 'assets/img/default-pet.jpg'" alt="Foto" 
+                    width="50" height="50" style="object-fit: cover; border-radius: 8px; border: 2px solid #64BABE;" 
+                    onerror="this.src='assets/img/default-pet.jpg'" />
+                </div>
+              </td>
+              <td class="fw-semibold" style="color: #343434;">{{ mascota.nombre }}</td>
+              <td style="color: #343434;">{{ mascota.edad }}</td>
+              <td style="color: #343434;">{{ mascota.sexo }}</td>
+              <td style="color: #343434;">{{ mascota.tamano }}</td>
+              <td style="color: #343434;">{{ mascota.raza || '-' }}</td>
+              <td>
+                <span [ngClass]="{
+                  'badge bg-success': mascota.estado === 'Disponible',
+                  'badge bg-warning': mascota.estado === 'En proceso',
+                  'badge bg-secondary': mascota.estado === 'Adoptado',
+                  'badge bg-info': mascota.estado === 'En cuarentena',
+                  'badge bg-danger': mascota.estado === 'En tratamiento'
+                }" style="border-radius: 12px;">
+                  {{ mascota.estado }}
+                </span>
+              </td>
+              <td>
+                <span [ngClass]="mascota.vacunado ? 'badge bg-success' : 'badge bg-secondary'" style="border-radius: 12px;">
+                  {{ mascota.vacunado ? 'Sí' : 'No' }}
+                </span>
+              </td>
+              <td>
+                <span [ngClass]="mascota.soc_ninos ? 'badge bg-success' : 'badge bg-secondary'" style="border-radius: 12px;">
+                  {{ mascota.soc_ninos ? 'Sí' : 'No' }}
+                </span>
+              </td>
+              <td>
+                <span [ngClass]="mascota.soc_animales ? 'badge bg-success' : 'badge bg-secondary'" style="border-radius: 12px;">
+                  {{ mascota.soc_animales ? 'Sí' : 'No' }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-sm" (click)="verHistoria(mascota)" 
+                        style="border-radius: 15px; background-color: #64BABE; color: white; border: none; box-shadow: 0 1px 4px rgba(100, 186, 190, 0.3);">
+                  Ver historia
+                </button>
+              </td>
+              <td>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-sm me-1" (click)="editMascota(mascota)" title="Editar" 
+                          style="border-radius: 15px; background-color: #64BABE; border: none; box-shadow: 0 1px 4px rgba(100, 186, 190, 0.3);">
+                    <i class="material-icons" style="color: white; font-size: 18px;">edit</i>
+                  </button>
+                  <button class="btn btn-sm" (click)="deleteMascota(mascota._id!)" title="Eliminar" 
+                          style="border-radius: 15px; background-color: #F3505A; border: none; box-shadow: 0 1px 4px rgba(243, 80, 90, 0.3);">
+                    <i class="material-icons" style="color: white; font-size: 18px;">delete</i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para ver historia -->
+<div class="modal fade" id="historiaModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 15px;">
+      <div class="modal-header text-center" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+        <h5 class="modal-title w-100">Historia de {{ mascotaSeleccionada?.nombre }}</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body text-start">
+        <p style="color: #343434;">{{ mascotaSeleccionada?.historia || 'No hay historia registrada para esta mascota.' }}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-bs-dismiss="modal" 
+                style="border-radius: 20px; background-color: #64BABE; color: white; border: none;">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

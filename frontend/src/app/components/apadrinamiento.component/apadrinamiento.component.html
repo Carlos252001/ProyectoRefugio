@@ -1,0 +1,397 @@
+<!-- Modal de Consentimiento para Apadrinamiento -->
+<div class="modal-backdrop fade show" *ngIf="!consentimientoAceptado"></div>
+<div class="modal fade show d-block" tabindex="-1" *ngIf="!consentimientoAceptado" style="z-index: 1050;">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 20px; border: none;">
+      
+      <!-- Header del Modal -->
+      <div class="modal-header text-center" style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%); color: white; border-radius: 20px 20px 0 0;">
+        <div class="w-100">
+          <i class="material-icons" style="font-size: 3rem;">security</i>
+          <h4 class="modal-title mt-2 fw-bold">Consentimiento para Apadrinamiento</h4>
+          <p class="mb-0 small opacity-90">Ley N° 29733 - Protección de Datos Personales</p>
+        </div>
+      </div>
+      
+      <!-- Body del Modal -->
+      <div class="modal-body p-4" style="max-height: 60vh; overflow-y: auto;">
+        
+        <!-- Información Importante -->
+        <div class="alert alert-info border-0 mb-4" style="background-color: #ECEBEA; border-left: 4px solid #085979;">
+          <div class="d-flex align-items-start">
+            <i class="material-icons me-3" style="color: #085979; font-size: 1.5rem;">info</i>
+            <div>
+              <h6 class="fw-bold mb-2" style="color: #085979;">Apadrinamiento de Mascotas</h6>
+              <p class="mb-0 small" style="color: #343434;">
+                Al apadrinar una mascota, usted se compromete a realizar un aporte mensual para su sustento. 
+                Sus datos serán tratados de acuerdo a la ley y podrá recibir actualizaciones sobre la mascota.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finalidades Específicas para Apadrinamiento -->
+        <div class="mb-4">
+          <h6 style="color: #085979;" class="fw-bold mb-3">
+            <i class="material-icons align-middle me-2">flag</i>
+            Finalidad del Tratamiento de sus Datos:
+          </h6>
+          <ul style="color: #343434;" class="ps-3">
+            <li class="mb-2">Registrar su apadrinamiento en nuestro sistema</li>
+            <li class="mb-2">Asignarle como padrino de la mascota seleccionada</li>
+            <li class="mb-2">Enviarle actualizaciones mensuales sobre el estado de la mascota</li>
+            <li class="mb-2">Emitir comprobantes de donación para su apadrinamiento</li>
+            <li class="mb-2">Mantener comunicación sobre el programa de apadrinamiento</li>
+            <li class="mb-2">Informarle sobre eventos y actividades relacionadas con su mascota apadrinada</li>
+          </ul>
+        </div>
+
+        <!-- Datos que Recabamos -->
+        <div class="mb-4">
+          <h6 style="color: #085979;" class="fw-bold mb-3">
+            <i class="material-icons align-middle me-2">description</i>
+            Datos que Recabamos para el Apadrinamiento:
+          </h6>
+          <ul style="color: #343434;" class="ps-3">
+            <li class="mb-2"><strong>Datos personales:</strong> Nombre, apellidos, teléfono, email</li>
+            <li class="mb-2"><strong>Datos de apadrinamiento:</strong> Mascota apadrinada, monto mensual, fecha de inicio</li>
+            <li class="mb-2"><strong>Datos de transacción:</strong> Método de pago, comprobantes, historial de pagos</li>
+            <li class="mb-2"><strong>Datos de contacto:</strong> Para enviar actualizaciones y agradecimientos</li>
+          </ul>
+        </div>
+
+        <!-- Información sobre el Programa de Apadrinamiento -->
+        <div class="mb-4 p-3" style="background-color: #f8f9fa; border-radius: 10px; border-left: 4px solid #64BABE;">
+          <h6 style="color: #085979;" class="fw-bold mb-2">
+            <i class="material-icons align-middle me-2">pets</i>
+            Sobre el Apadrinamiento
+          </h6>
+          <p class="small mb-2" style="color: #343434;">
+            <strong>PayPal Mensual:</strong> La forma más fácil y automática. Configuras tu aporte mensual una vez y se renueva automáticamente.
+          </p>
+          <p class="small mb-2" style="color: #343434;">
+            <strong>Otros métodos:</strong> También puedes apadrinar mediante transferencia, Yape o Plín. Deberás enviar tu comprobante cada mes.
+          </p>
+          <p class="small mb-0" style="color: #343434;">
+            <strong>Compromiso:</strong> El apadrinamiento es un compromiso moral de apoyo mensual. Puedes suspenderlo cuando lo desees.
+          </p>
+        </div>
+
+        <!-- Checkbox de Aceptación -->
+        <div class="form-check mt-4">
+          <input class="form-check-input" type="checkbox" id="consentimiento" 
+                 [(ngModel)]="aceptoConsentimiento" 
+                 style="border-color: #085979; transform: scale(1.2);">
+          <label class="form-check-label ms-2" for="consentimiento" style="color: #343434;">
+            <strong>He leído y acepto expresamente el tratamiento de mis datos personales para las finalidades de apadrinamiento descritas anteriormente.</strong>
+          </label>
+        </div>
+
+      </div>
+      
+      <!-- Footer del Modal -->
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-outline-secondary fw-bold" 
+                style="border-radius: 20px; padding: 10px 25px; border-width: 2px;"
+                (click)="rechazarConsentimiento()">
+          No Aceptar
+        </button>
+        <button type="button" class="btn fw-bold" 
+                style="background-color: #085979; color: white; border-radius: 20px; padding: 10px 30px; border: none;"
+                [disabled]="!aceptoConsentimiento"
+                (click)="aceptarConsentimiento()">
+          Aceptar y Continuar
+          <i class="material-icons align-middle ms-2">arrow_forward</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido Principal (solo visible si aceptó consentimiento) -->
+<div *ngIf="consentimientoAceptado" class="container-fluid py-5" style="background-color: #ECEBEA; min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Loading State -->
+    <div *ngIf="cargando" class="text-center py-5">
+      <div class="spinner-border" style="color: #085979;" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-3" style="color: #343434;">Cargando información de la mascota...</p>
+    </div>
+
+    <!-- Contenido cuando la mascota está cargada -->
+    <div *ngIf="!cargando && mascota">
+      
+      <!-- Banner de Consentimiento Aceptado -->
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-10">
+          <div class="alert alert-success border-0 d-flex align-items-center shadow-sm" 
+               style="border-radius: 15px; background-color: white; border-left: 4px solid #64BABE;">
+            <i class="material-icons me-3" style="color: #64BABE; font-size: 2rem;">check_circle</i>
+            <div>
+              <strong style="color: #343434; font-size: 1.1rem;">Consentimiento aceptado</strong>
+              <p class="mb-0 small" style="color: #343434;">
+                Sus datos serán tratados según la Ley N° 29733. ¡Gracias por apadrinar a {{mascota.nombre}}!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información de la Mascota -->
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+          <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <div class="card-body p-0">
+              <div class="row g-0">
+                <div class="col-md-5">
+                  <img [src]="mascota.imagenURL || 'assets/img/default-pet.jpg'" 
+                       [alt]="mascota.nombre"
+                       class="img-fluid w-100 h-100"
+                       style="object-fit: cover; min-height: 300px;">
+                </div>
+                <div class="col-md-7">
+                  <div class="p-4">
+                    <h1 class="display-6 fw-bold mb-3" style="color: #343434;">
+                      Apadrinar a <span style="color: #085979;">{{ mascota.nombre }}</span>
+                    </h1>
+                    <p class="lead mb-4" style="color: #343434;">
+                      Estás a punto de cambiar la vida de {{ mascota.nombre }}. Tu apadrinamiento mensual cubrirá sus gastos de alimentación, salud y cuidado.
+                    </p>
+                    
+                    <div class="row mb-4">
+                      <div class="col-6">
+                        <div class="d-flex align-items-center mb-3">
+                          <i class="material-icons me-2" style="color: #64BABE;">cake</i>
+                          <span style="color: #343434;">{{ mascota.edad }} años</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                          <i class="material-icons me-2" style="color: #F3505A;">female</i>
+                          <span style="color: #343434;">{{ mascota.sexo }}</span>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <div class="d-flex align-items-center mb-3">
+                          <i class="material-icons me-2" style="color: #085979;">straighten</i>
+                          <span style="color: #343434;">{{ mascota.tamano }}</span>
+                        </div>
+                        <div class="d-flex align-items-center mb-3">
+                          <i class="material-icons me-2" style="color: #343434;">favorite</i>
+                          <span class="badge" 
+                                [style.background-color]="getEstadoColor(mascota.estado)"
+                                style="color: white; border-radius: 10px; padding: 4px 8px;">
+                            {{ mascota.estado }}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mb-4">
+                      <h6 style="color: #085979;" class="fw-bold mb-2">Su Historia</h6>
+                      <p style="color: #343434;" class="mb-0">
+                        {{ mascota.historia || 'Esta mascota está esperando escribir una nueva historia contigo. Tu apadrinamiento le dará la oportunidad de tener un futuro mejor.' }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección: Métodos de Apadrinamiento -->
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+          <div class="text-center mb-4">
+            <h3 style="color: #343434;" class="fw-bold">Elige tu Método de Apadrinamiento</h3>
+            <p style="color: #343434;">Selecciona la forma en que deseas apoyar mensualmente a {{mascota.nombre}}</p>
+          </div>
+
+          <!-- PayPal Subscription -->
+          <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+            <div class="card-body p-4">
+              <div class="row align-items-center">
+                <div class="col-md-8">
+                  <h5 style="color: #343434;" class="fw-bold mb-2">
+                    <i class="material-icons align-middle me-2" style="color: #0070ba;">credit_card</i>
+                    Apadrinamiento Automático con PayPal
+                  </h5>
+                  <p style="color: #343434;" class="mb-3">
+                    <strong>La forma más fácil y recomendada</strong>. Configura tu aporte mensual una vez y se renovará automáticamente. 
+                    Puedes cancelar en cualquier momento desde tu cuenta PayPal.
+                  </p>
+                  <ul style="color: #343434;" class="small">
+                    <li>Pago mensual automático sin esfuerzo</li>
+                    <li>Puedes cancelar cuando quieras</li>
+                    <li>Recibo automático cada mes</li>
+                    <li>Procesamiento seguro y confiable</li>
+                    <li>Múltiples monedas aceptadas</li>
+                  </ul>
+                </div>
+                <div class="col-md-4 text-center">
+                  <form action="https://www.paypal.com/donate" method="post" target="_blank">
+                    <input type="hidden" name="hosted_button_id" value="W4WR853BZ3HC6" />
+                    <button type="submit" class="btn btn-lg fw-bold"
+                            style="background-color: #0070ba; color: white; border: none; border-radius: 25px; padding: 12px 30px;">
+                      <i class="material-icons align-middle me-2">payments</i>
+                      Apadrinar con PayPal
+                    </button>
+                  </form>
+                  <p class="small mt-2" style="color: #343434;">
+                    Serás redirigido a PayPal para configurar tu suscripción mensual
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métodos Alternativos -->
+          <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+            <div class="card-body p-4">
+              <h5 style="color: #343434;" class="fw-bold mb-3">
+                <i class="material-icons align-middle me-2" style="color: #085979;">alternate_email</i>
+                ¿Prefieres otro método de pago?
+              </h5>
+              <p style="color: #343434;" class="mb-4">
+                También puedes apadrinar mediante transferencia bancaria, Yape o Plín. 
+                <strong>Recuerda que el apadrinamiento es mensual</strong>, por lo que te pedimos que envíes tu aporte cada mes.
+                Después de realizar tu primer pago, regístralo con el botón de WhatsApp.
+              </p>
+
+              <!-- Transferencias Bancarias -->
+              <div class="mb-4">
+                <h6 style="color: #085979;" class="fw-bold mb-3">
+                  <i class="material-icons align-middle me-2">account_balance</i>
+                  Transferencia Bancaria
+                </h6>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <div class="bank-info p-3 position-relative" style="background-color: #f8f9fa; border-radius: 10px;">
+                      <button class="btn btn-sm position-absolute top-0 end-0 m-2" 
+                              style="background-color: #085979; color: white; border: none;"
+                              (click)="copiarDatosBanco('BCP')"
+                              title="Copiar datos">
+                        <i class="material-icons" style="font-size: 1rem;">content_copy</i>
+                      </button>
+                      <h6 style="color: #085979;" class="fw-bold">BCP - Soles</h6>
+                      <p style="color: #343434;" class="mb-1 small">N° de Cuenta: <strong>123-456789-0-12</strong></p>
+                      <p style="color: #343434;" class="mb-1 small">CCI: <strong>00212312345678901234</strong></p>
+                      <p style="color: #343434;" class="mb-0 small">Titular: <strong>Refugio Animal Feliz</strong></p>
+                    </div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <div class="bank-info p-3 position-relative" style="background-color: #f8f9fa; border-radius: 10px;">
+                      <button class="btn btn-sm position-absolute top-0 end-0 m-2" 
+                              style="background-color: #085979; color: white; border: none;"
+                              (click)="copiarDatosBanco('BBVA')"
+                              title="Copiar datos">
+                        <i class="material-icons" style="font-size: 1rem;">content_copy</i>
+                      </button>
+                      <h6 style="color: #085979;" class="fw-bold">BBVA - Soles</h6>
+                      <p style="color: #343434;" class="mb-1 small">N° de Cuenta: <strong>0011-0234-5678901234</strong></p>
+                      <p style="color: #343434;" class="mb-1 small">CCI: <strong>01112300234567890123</strong></p>
+                      <p style="color: #343434;" class="mb-0 small">Titular: <strong>Refugio Animal Feliz</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Yape y Plin -->
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <div class="card border-0 h-100" style="background-color: #f8f9fa; border-radius: 10px;">
+                    <div class="card-body text-center p-4">
+                      <div class="mb-3">
+                        <i class="material-icons" style="font-size: 3rem; color: #7B1FA2;">qr_code</i>
+                      </div>
+                      <h6 style="color: #343434;" class="fw-bold mb-3">Yape</h6>
+                      <div class="mb-3">
+                        <img src="https://i.postimg.cc/B6nb7613/qr.png" 
+                             alt="QR Code Yape" 
+                             style="width: 120px; height: 120px; border-radius: 10px; border: 2px solid #7B1FA2;">
+                      </div>
+                      <p style="color: #343434;" class="small mb-2">Número: <strong>999-888-777</strong></p>
+                      <p style="color: #343434;" class="small mb-0">Titular: <strong>Refugio Animal Feliz</strong></p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <div class="card border-0 h-100" style="background-color: #f8f9fa; border-radius: 10px;">
+                    <div class="card-body text-center p-4">
+                      <div class="mb-3">
+                        <i class="material-icons" style="font-size: 3rem; color: #0cbaf4;">qr_code_scanner</i>
+                      </div>
+                      <h6 style="color: #343434;" class="fw-bold mb-3">Plin</h6>
+                      <div class="mb-3">
+                        <img src="https://i.postimg.cc/B6nb7613/qr.png" 
+                             alt="QR Code Plin" 
+                             style="width: 120px; height: 120px; border-radius: 10px; border: 2px solid #0cbaf4;">
+                      </div>
+                      <p style="color: #343434;" class="small mb-2">Número: <strong>999-888-777</strong></p>
+                      <p style="color: #343434;" class="small mb-0">Titular: <strong>Refugio Animal Feliz</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botón de WhatsApp para registro de apadrinamiento -->
+              <div class="text-center mt-4">
+                <div class="alert alert-warning border-0 mb-4" style="background-color: #64BABE; border-radius: 10px;">
+                  <h6 style="color: #856404;" class="fw-bold mb-2">
+                    <i class="material-icons align-middle me-2">warning</i>
+                    Importante para métodos manuales
+                  </h6>
+                  <p class="mb-0 small" style="color: #856404;">
+                    Después de realizar tu primer pago, debes registrarte como padrino usando el botón de WhatsApp. 
+                    Esto nos permite asignarte a {{mascota.nombre}} y enviarte actualizaciones.
+                  </p>
+                </div>
+
+                <a [href]="whatsappLink" 
+                   target="_blank"
+                   class="btn btn-lg fw-bold d-inline-flex align-items-center"
+                   style="background-color: #25D366; color: white; border: none; border-radius: 25px; padding: 15px 30px;">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                       alt="WhatsApp" 
+                       style="width: 28px; height: 28px; margin-right: 12px; filter: brightness(0) invert(1);">
+                  Registrar Mi Apadrinamiento
+                </a>
+                <p class="small mt-2" style="color: #343434;">
+                  Te contactaremos para confirmar tu apadrinamiento y enviarte actualizaciones de {{ mascota.nombre }}.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mensaje Final -->
+      <div class="text-center mt-5">
+        <div class="alert border-0 shadow-sm" style="border-radius: 15px; background-color: #085979; color: white;">
+          <h5 class="mb-2">
+            <i class="material-icons align-middle me-2">favorite</i>
+            ¡Gracias por apadrinar a {{ mascota.nombre }}!
+          </h5>
+          <p class="mb-0">Tu apoyo mensual transformará la vida de este peludito. Recibirás actualizaciones sobre su progreso.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Error si no se encuentra la mascota -->
+    <div *ngIf="!cargando && !mascota" class="text-center py-5">
+      <i class="material-icons" style="font-size: 4rem; color: #F3505A;">error</i>
+      <h3 style="color: #343434;" class="mt-3">Mascota no encontrada</h3>
+      <p style="color: #343434;">Lo sentimos, la mascota que buscas no está disponible para apadrinamiento.</p>
+      <a routerLink="/mascotas-apadrinar" class="btn fw-bold"
+         style="background-color: #085979; color: white; border-radius: 20px; padding: 10px 30px;">
+        Volver a Mascotas
+      </a>
+    </div>
+
+  </div>
+</div>

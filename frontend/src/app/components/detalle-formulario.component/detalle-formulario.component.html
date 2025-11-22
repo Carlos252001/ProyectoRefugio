@@ -1,0 +1,363 @@
+<div class="container-fluid py-4" style="background: linear-gradient(135deg, #ECEBEA 0%, #ffffff 100%); min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="row mb-4">
+      <div class="col-12">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center">
+            <button class="btn btn-outline-secondary me-3" (click)="volverALista()">
+              <i class="material-icons align-middle">arrow_back</i>
+            </button>
+            <div>
+              <h1 class="h2 fw-bold mb-1" style="color: #085979;">
+                Detalle de Solicitud
+              </h1>
+              <p class="text-muted mb-0">Revisa toda la información del formulario de adopción</p>
+            </div>
+          </div>
+          
+          <div class="text-end">
+            <span class="badge estado-badge" [ngClass]="obtenerClaseEstado(formulario?.estado)">
+              {{formulario?.estado}}
+            </span>
+            <p class="small text-muted mb-0 mt-1">Estado actual</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="text-center py-5" *ngIf="loading">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="mt-2 text-muted">Cargando formulario...</p>
+    </div>
+
+    <!-- Contenido -->
+    <div class="row" *ngIf="!loading && formulario">
+      
+      <!-- Columna Izquierda - Información -->
+      <div class="col-lg-8">
+        
+        <!-- Información de la Mascota -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">pets</i>
+              Mascota a Adoptar
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-3 text-center">
+                <img [src]="formulario.mascotaId?.imagenURL || 'assets/default-pet.jpg'" 
+                     [alt]="formulario.mascotaId?.nombre" 
+                     class="rounded-circle img-fluid" 
+                     style="width: 120px; height: 120px; object-fit: cover;">
+              </div>
+              <div class="col-md-9">
+                <h4 style="color: #085979;">{{formulario.mascotaId?.nombre}}</h4>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Edad:</strong> {{formulario.mascotaId?.edad}} años</p>
+                    <p class="mb-1"><strong>Tamaño:</strong> {{formulario.mascotaId?.tamano}}</p>
+                    <p class="mb-1"><strong>Energía:</strong> {{formulario.mascotaId?.energia}}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p class="mb-1"><strong>Sexo:</strong> {{formulario.mascotaId?.sexo}}</p>
+                    <p class="mb-1"><strong>Raza:</strong> {{formulario.mascotaId?.raza}}</p>
+                    <p class="mb-1"><strong>Estado:</strong> {{formulario.mascotaId?.estado}}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Datos Personales -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">person</i>
+              Datos Personales del Solicitante
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Nombres</label>
+                <p class="form-control-static">{{formulario.datosPersonales.nombres}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Apellidos</label>
+                <p class="form-control-static">{{formulario.datosPersonales.apellidos}}</p>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label small text-muted">Tipo Documento</label>
+                <p class="form-control-static">{{formulario.datosPersonales.tipoDocumento}}</p>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label small text-muted">Número Documento</label>
+                <p class="form-control-static">{{formulario.datosPersonales.numeroDocumento}}</p>
+              </div>
+              <div class="col-md-4 mb-3">
+                <label class="form-label small text-muted">Teléfono</label>
+                <p class="form-control-static">{{formulario.datosPersonales.telefono}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Email</label>
+                <p class="form-control-static">{{formulario.datosPersonales.email}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Distrito</label>
+                <p class="form-control-static">{{formulario.datosPersonales.distrito}}</p>
+              </div>
+              <div class="col-12 mb-3">
+                <label class="form-label small text-muted">Dirección</label>
+                <p class="form-control-static">{{formulario.datosPersonales.direccion}}</p>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-muted">Ciudad</label>
+                <p class="form-control-static">{{formulario.datosPersonales.ciudad}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información del Hogar -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">home</i>
+              Información del Hogar
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Tipo de Vivienda</label>
+                <p class="form-control-static">{{formulario.informacionHogar.tipoVivienda}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Tipo de Tenencia</label>
+                <p class="form-control-static">{{formulario.informacionHogar.tipoTenencia}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Tiempo en Vivienda</label>
+                <p class="form-control-static">{{formulario.informacionHogar.tiempoEnVivienda}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Espacio Exterior</label>
+                <p class="form-control-static">
+                  {{formulario.informacionHogar.espacioExterior ? 'Sí' : 'No'}}
+                </p>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-muted">Tamaño Preferido</label>
+                <p class="form-control-static">{{formulario.informacionHogar.tamanoPreferido}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estilo de Vida -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">directions_run</i>
+              Estilo de Vida
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Nivel de Actividad</label>
+                <p class="form-control-static">{{formulario.estiloVida.nivelActividad}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Horas en Casa</label>
+                <p class="form-control-static">{{formulario.estiloVida.horasEnCasa}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">Experiencia con Mascotas</label>
+                <p class="form-control-static">{{formulario.estiloVida.experienciaMascotas}}</p>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label small text-muted">¿Hay niños en el hogar?</label>
+                <p class="form-control-static">
+                  {{formulario.estiloVida.tieneNinos ? 'Sí' : 'No'}}
+                </p>
+              </div>
+              <div class="col-12">
+                <label class="form-label small text-muted">¿Tiene otras mascotas?</label>
+                <p class="form-control-static">
+                  {{formulario.estiloVida.tieneOtrasMascotas ? 'Sí' : 'No'}}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Motivación -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">favorite</i>
+              Motivación y Compromiso
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="mb-4">
+              <label class="form-label small text-muted">Motivo de Adopción</label>
+              <p class="form-control-static" style="white-space: pre-line;">{{formulario.motivacion.motivoAdopcion}}</p>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small text-muted">Planes de Cuidado</label>
+              <p class="form-control-static" style="white-space: pre-line;">{{formulario.motivacion.planesCuidado}}</p>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label class="form-label small text-muted">¿Puede cubrir gastos veterinarios?</label>
+                <p class="form-control-static">
+                  {{formulario.motivacion.gastosVeterinarios ? 'Sí' : 'No'}}
+                </p>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small text-muted">¿Compromiso de tiempo?</label>
+                <p class="form-control-static">
+                  {{formulario.motivacion.compromisoTiempo ? 'Sí' : 'No'}}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Columna Derecha - Acciones y Compatibilidad -->
+      <div class="col-lg-4">
+        
+        <!-- Compatibilidad -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">insights</i>
+              Compatibilidad
+            </h5>
+          </div>
+          <div class="card-body text-center">
+            <div class="compatibilidad-score">
+              <h1 class="display-4 fw-bold" style="color: #085979;">
+                {{formulario.compatibilidad?.puntaje || 0}}%
+              </h1>
+              <p class="lead">{{formulario.compatibilidad?.perfilMatch || 'No calculada'}}</p>
+            </div>
+            <div class="progress compatibilidad-progress mb-3">
+              <div class="progress-bar" 
+                   [ngClass]="obtenerClaseCompatibilidad(formulario.compatibilidad?.puntaje || 0)"
+                   [style.width.%]="formulario.compatibilidad?.puntaje || 0">
+              </div>
+            </div>
+            <small class="text-muted">
+              Calculada automáticamente basada en las respuestas del formulario
+            </small>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">play_circle</i>
+              Acciones
+            </h5>
+          </div>
+          <div class="card-body">
+            
+            <!-- Aprobar -->
+            <button class="btn btn-success w-100 mb-2" 
+                    (click)="aprobarFormulario()"
+                    [disabled]="!puedeAprobar() || cargandoAccion"
+                    *ngIf="puedeAprobar()">
+              <i class="material-icons align-middle me-2" *ngIf="!cargandoAccion">check_circle</i>
+              <i class="material-icons align-middle me-2" *ngIf="cargandoAccion">hourglass_empty</i>
+              {{ cargandoAccion ? 'Procesando...' : 'Aprobar Solicitud' }}
+            </button>
+
+            <!-- Rechazar -->
+            <div class="mb-2" *ngIf="puedeRechazar()">
+              <textarea class="form-control mb-2" 
+                        rows="3" 
+                        placeholder="Motivo de rechazo..."
+                        [(ngModel)]="motivoRechazo"
+                        [disabled]="cargandoAccion"></textarea>
+              <button class="btn btn-danger w-100" 
+                      (click)="rechazarFormulario()"
+                      [disabled]="!motivoRechazo.trim() || cargandoAccion">
+                <i class="material-icons align-middle me-2" *ngIf="!cargandoAccion">cancel</i>
+                <i class="material-icons align-middle me-2" *ngIf="cargandoAccion">hourglass_empty</i>
+                {{ cargandoAccion ? 'Procesando...' : 'Rechazar Solicitud' }}
+              </button>
+            </div>
+
+            <!-- Contactar WhatsApp -->
+            <button class="btn w-100 mb-2" 
+                    style="background: #25D366; color: white; border: none;"
+                    (click)="contactarWhatsApp()"
+                    [disabled]="!puedeContactar() || cargandoAccion"
+                    *ngIf="puedeContactar()">
+              <i class="material-icons align-middle me-2" *ngIf="!cargandoAccion">whatsapp</i>
+              <i class="material-icons align-middle me-2" *ngIf="cargandoAccion">hourglass_empty</i>
+              {{ cargandoAccion ? 'Procesando...' : 'Contactar por WhatsApp' }}
+            </button>
+
+            <!-- Finalizar Adopción -->
+            <button class="btn w-100 mb-2" 
+                    style="background: #085979; color: white; border: none;"
+                    (click)="finalizarAdopcion()"
+                    [disabled]="!puedeFinalizar() || cargandoAccion"
+                    *ngIf="puedeFinalizar()">
+              <i class="material-icons align-middle me-2" *ngIf="!cargandoAccion">pets</i>
+              <i class="material-icons align-middle me-2" *ngIf="cargandoAccion">hourglass_empty</i>
+              {{ cargandoAccion ? 'Procesando...' : 'Finalizar Adopción' }}
+            </button>
+
+            <!-- Mensaje cuando no hay acciones -->
+            <div class="text-center text-muted" *ngIf="!puedeAprobar() && !puedeRechazar() && !puedeContactar() && !puedeFinalizar()">
+              <i class="material-icons" style="font-size: 3rem; color: #64BABE;">check_circle</i>
+              <p class="mt-2 mb-0">No hay acciones disponibles para este estado</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Información Adicional -->
+        <div class="card border-0 shadow-sm mt-4">
+          <div class="card-header bg-white">
+            <h5 class="card-title mb-0" style="color: #085979;">
+              <i class="material-icons align-middle me-2">info</i>
+              Información Adicional
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="mb-2">
+              <small class="text-muted">Fecha de envío:</small>
+              <p class="mb-0">{{formulario.createdAt | date:'dd/MM/yyyy HH:mm'}}</p>
+            </div>
+            <div class="mb-2" *ngIf="formulario.updatedAt !== formulario.createdAt">
+              <small class="text-muted">Última actualización:</small>
+              <p class="mb-0">{{formulario.updatedAt | date:'dd/MM/yyyy HH:mm'}}</p>
+            </div>
+            <div *ngIf="formulario.observaciones">
+              <small class="text-muted">Observaciones:</small>
+              <p class="mb-0">{{formulario.observaciones}}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

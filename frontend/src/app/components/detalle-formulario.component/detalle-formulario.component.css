@@ -1,0 +1,100 @@
+/* Estados - Mismos colores que gestión */
+.estado-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge-pendiente { background: #ECEBEA; color: #333; }
+.badge-enrevision { background: #64BABE; color: white; }
+.badge-aprobado { background: #085979; color: white; }
+.badge-enproceso { background: #64BABE; color: white; }
+.badge-adoptado { background: #085979; color: white; }
+.badge-rechazado { background: #DA251C; color: white; }
+
+/* Compatibilidad */
+.compatibilidad-progress {
+  height: 12px;
+  background: #ECEBEA;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-baja { background: #DA251C; }
+.progress-media { background: #F3505A; }
+.progress-alta { background: #64BABE; }
+.progress-excelente { background: #085979; }
+
+.compatibilidad-score h1 {
+  margin: 0;
+}
+
+/* Campos de solo lectura */
+.form-control-static {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 0.75rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+/* Botones */
+.btn-success {
+  background: #198754;
+  border: none;
+}
+
+.btn-success:hover {
+  background: #157347;
+}
+
+.btn-danger {
+  background: #DA251C;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #F3505A;
+}
+
+.btn-outline-secondary {
+  border-color: #085979;
+  color: #085979;
+}
+
+.btn-outline-secondary:hover {
+  background: #085979;
+  color: white;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 12px;
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .compatibilidad-score h1 {
+    font-size: 2.5rem;
+  }
+  
+  .form-control-static {
+    min-height: 40px;
+    padding: 0.5rem;
+  }
+}
+
+/* Efectos hover en cards */
+.card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}

@@ -1,0 +1,442 @@
+<!-- Modal de Consentimiento -->
+<div class="modal-backdrop fade show" *ngIf="!consentimientoAceptado"></div>
+<div class="modal fade show d-block" tabindex="-1" *ngIf="!consentimientoAceptado" style="z-index: 1050;">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 20px; border: none;">
+      
+      <!-- Header del Modal -->
+      <div class="modal-header text-center" style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%); color: white; border-radius: 20px 20px 0 0;">
+        <div class="w-100">
+          <i class="material-icons" style="font-size: 3rem;">security</i>
+          <h4 class="modal-title mt-2 fw-bold">Consentimiento para el Tratamiento de Datos</h4>
+          <p class="mb-0 small opacity-90">Ley N° 29733 - Protección de Datos Personales</p>
+        </div>
+      </div>
+      
+      <!-- Body del Modal -->
+      <div class="modal-body p-4" style="max-height: 60vh; overflow-y: auto;">
+        
+        <!-- Información Importante -->
+        <div class="alert alert-info border-0 mb-4" style="background-color: #ECEBEA; border-left: 4px solid #085979;">
+          <div class="d-flex align-items-start">
+            <i class="material-icons me-3" style="color: #085979; font-size: 1.5rem;">info</i>
+            <div>
+              <h6 class="fw-bold mb-2" style="color: #085979;">Importante</h6>
+              <p class="mb-0 small" style="color: #343434;">
+                Su donación será utilizada para ayudar a los animales sin importar si nos envía sus datos. 
+                El registro solo nos ayuda a llevar un control y poder agradecerle personalmente.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finalidades -->
+        <div class="mb-4">
+          <h6 style="color: #085979;" class="fw-bold mb-3">
+            <i class="material-icons align-middle me-2">flag</i>
+            Finalidad del Tratamiento de sus Datos:
+          </h6>
+          <ul style="color: #343434;" class="ps-3">
+            <li class="mb-2">Registrar y verificar su donación en nuestro sistema</li>
+            <li class="mb-2">Emitir comprobantes de donación (si lo solicita)</li>
+            <li class="mb-2">Enviar agradecimientos y actualizaciones sobre el uso de los fondos</li>
+            <li class="mb-2">Mantener comunicación sobre actividades y necesidades del refugio</li>
+            <li class="mb-2">Llevar control estadístico de donaciones para transparencia</li>
+          </ul>
+        </div>
+
+        <!-- Datos que Recabamos -->
+        <div class="mb-4">
+          <h6 style="color: #085979;" class="fw-bold mb-3">
+            <i class="material-icons align-middle me-2">description</i>
+            Datos que Podemos Recabar:
+          </h6>
+          <ul style="color: #343434;" class="ps-3">
+            <li class="mb-2"><strong>Datos de contacto:</strong> Nombre, apellidos, teléfono, email</li>
+            <li class="mb-2"><strong>Datos de transacción:</strong> Monto, fecha, método de pago, número de operación</li>
+            <li class="mb-2"><strong>Datos de comprobante:</strong> Imagen o captura del comprobante de pago</li>
+          </ul>
+        </div>
+
+        <!-- Registro de Donación (Nueva Sección) -->
+        <div class="mb-4 p-3" style="background-color: #f8f9fa; border-radius: 10px; border-left: 4px solid #64BABE;">
+          <h6 style="color: #085979;" class="fw-bold mb-2">
+            <i class="material-icons align-middle me-2">help</i>
+            ¿Por qué registrar mi donación?
+          </h6>
+          <p class="small mb-2" style="color: #343434;">
+            <strong>No es obligatorio</strong>, pero si nos envía sus datos podremos:
+          </p>
+          <ul class="small ps-3 mb-2" style="color: #343434;">
+            <li>Llevar un control transparente de todas las donaciones recibidas</li>
+            <li>Enviarle un agradecimiento personalizado y actualizaciones</li>
+            <li>Informarle cómo se utilizó su aporte específicamente</li>
+            <li>Incluirle en nuestro reporte de transparencia (si lo desea)</li>
+          </ul>
+          <p class="small mb-0" style="color: #343434;">
+            <strong>Importante:</strong> Su donación se utilizará para los animales aunque no envíe sus datos.
+          </p>
+        </div>
+
+        <!-- Checkbox de Aceptación -->
+        <div class="form-check mt-4">
+          <input class="form-check-input" type="checkbox" id="consentimiento" 
+                 [(ngModel)]="aceptoConsentimiento" 
+                 style="border-color: #085979; transform: scale(1.2);">
+          <label class="form-check-label ms-2" for="consentimiento" style="color: #343434;">
+            <strong>He leído y acepto expresamente el tratamiento de mis datos personales para las finalidades descritas anteriormente.</strong>
+          </label>
+        </div>
+
+      </div>
+      
+      <!-- Footer del Modal -->
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-outline-secondary fw-bold" 
+                style="border-radius: 20px; padding: 10px 25px; border-width: 2px;"
+                (click)="rechazarConsentimiento()">
+          No Aceptar
+        </button>
+        <button type="button" class="btn fw-bold" 
+                style="background-color: #085979; color: white; border-radius: 20px; padding: 10px 30px; border: none;"
+                [disabled]="!aceptoConsentimiento"
+                (click)="aceptarConsentimiento()">
+          Aceptar y Continuar
+          <i class="material-icons align-middle ms-2">arrow_forward</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contenido Principal (solo visible si aceptó consentimiento) -->
+<div *ngIf="consentimientoAceptado" class="container-fluid py-5" style="background-color: #ECEBEA; min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Banner de Consentimiento Aceptado -->
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-10">
+        <div class="alert alert-success border-0 d-flex align-items-center shadow-sm" 
+             style="border-radius: 15px; background-color: white; border-left: 4px solid #64BABE;">
+          <i class="material-icons me-3" style="color: #64BABE; font-size: 2rem;">check_circle</i>
+          <div>
+            <strong style="color: #343434; font-size: 1.1rem;">Consentimiento aceptado</strong>
+            <p class="mb-0 small" style="color: #343434;">
+              Sus datos serán tratados según la Ley N° 29733. ¡Gracias por su transparencia!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Principal -->
+    <div class="text-center mb-5">
+      <div class="mb-4">
+        <i class="material-icons" style="font-size: 4rem; color: #085979;">volunteer_activism</i>
+      </div>
+      <h1 class="display-5 fw-bold mb-3" style="color: #343434;">
+        Apoya Nuestra <span style="color: #085979;">Misión</span>
+      </h1>
+      <p class="lead mb-4" style="color: #343434; max-width: 700px; margin: 0 auto;">
+        Tu donación transforma vidas. Cada aporte nos ayuda a rescatar, alimentar, 
+        curar y encontrar hogares llenos de amor para nuestros peluditos.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <span class="badge px-3 py-2" style="background-color: #085979; color: white; border-radius: 20px;">
+          <i class="material-icons me-1" style="font-size: 1rem;">favorite</i>
+          100% Destinado a los Animales
+        </span>
+        <span class="badge px-3 py-2" style="background-color: #64BABE; color: white; border-radius: 20px;">
+          <i class="material-icons me-1" style="font-size: 1rem;">verified</i>
+          Donación Segura
+        </span>
+      </div>
+    </div>
+
+    <!-- Sección: Registro de Donación -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; border-left: 4px solid #F3505A;">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h4 style="color: #343434;" class="fw-bold mb-3">
+                  <i class="material-icons align-middle me-2" style="color: #F3505A;">assignment</i>
+                  ¿Ya hiciste tu donación?
+                </h4>
+                <p style="color: #343434;" class="mb-3">
+                  <strong>¡Ayúdanos a registrar tu aporte!</strong> Envíanos tus datos y comprobante para:
+                </p>
+                <ul style="color: #343434;" class="mb-3">
+                  <li>Llevar un control transparente de donaciones</li>
+                  <li>Enviarte un agradecimiento personalizado</li>
+                  <li>Informarte cómo se utilizó tu aporte</li>
+                </ul>
+                <p class="small mb-0" style="color: #343434;">
+                  <strong>Nota:</strong> Tu donación se utilizará para los animales aunque no envíes tus datos. 
+                  Este registro es opcional pero nos ayuda mucho.
+                </p>
+              </div>
+              <div class="col-md-4 text-center">
+                <a [href]="whatsappLink" 
+                   target="_blank"
+                   class="btn btn-lg fw-bold d-flex align-items-center justify-content-center mx-auto"
+                   style="background-color: #25D366; color: white; border: none; border-radius: 25px; padding: 15px 25px; max-width: 250px;">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                       alt="WhatsApp" 
+                       style="width: 28px; height: 28px; margin-right: 12px; filter: brightness(0) invert(1);">
+                  Registrar Mi Donación
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección: ¿En qué se usa tu donación? -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+          <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%);">
+            <h3 class="text-white mb-0">
+              <i class="material-icons align-middle me-2">insights</i>
+              Tu Donación en Acción
+            </h3>
+          </div>
+          <div class="card-body p-4">
+            <div class="row g-4">
+              <!-- Alimentación -->
+              <div class="col-md-6">
+                <div class="d-flex align-items-start">
+                  <div class="icon-container me-3" style="width: 60px; height: 60px; background-color: #085979; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="material-icons text-white">restaurant</i>
+                  </div>
+                  <div>
+                    <h5 style="color: #343434;" class="fw-bold">Alimentación Diaria</h5>
+                    <p style="color: #343434;" class="mb-0">
+                      Proporcionamos comida nutritiva a más de 50 animales cada día
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Veterinario -->
+              <div class="col-md-6">
+                <div class="d-flex align-items-start">
+                  <div class="icon-container me-3" style="width: 60px; height: 60px; background-color: #F3505A; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="material-icons text-white">medical_services</i>
+                  </div>
+                  <div>
+                    <h5 style="color: #343434;" class="fw-bold">Atención Veterinaria</h5>
+                    <p style="color: #343434;" class="mb-0">
+                      Vacunas, desparasitación y tratamientos médicos especializados
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Refugio -->
+              <div class="col-md-6">
+                <div class="d-flex align-items-start">
+                  <div class="icon-container me-3" style="width: 60px; height: 60px; background-color: #64BABE; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="material-icons text-white">home</i>
+                  </div>
+                  <div>
+                    <h5 style="color: #343434;" class="fw-bold">Refugio Seguro</h5>
+                    <p style="color: #343434;" class="mb-0">
+                      Mantenimiento de instalaciones limpias y cómodas para todos
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Rescates -->
+              <div class="col-md-6">
+                <div class="d-flex align-items-start">
+                  <div class="icon-container me-3" style="width: 60px; height: 60px; background-color: #343434; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="material-icons text-white">emergency</i>
+                  </div>
+                  <div>
+                    <h5 style="color: #343434;" class="fw-bold">Operaciones de Rescate</h5>
+                    <p style="color: #343434;" class="mb-0">
+                      Salvamos animales en situación de abandono y maltrato
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección: Métodos de Donación -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="text-center mb-4">
+          <h3 style="color: #343434;" class="fw-bold">Elige tu Método de Donación</h3>
+          <p style="color: #343434;">Selecciona la opción que más te convenga</p>
+        </div>
+
+        <!-- PayPal -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+          <div class="card-body p-4">
+            <div class="row align-items-center">
+              <div class="col-md-8">
+                <h5 style="color: #343434;" class="fw-bold mb-2">
+                  <i class="material-icons align-middle me-2" style="color: #0070ba;">credit_card</i>
+                  Donación con PayPal
+                </h5>
+                <p style="color: #343434;" class="mb-3">
+                  Donación segura con tarjeta de crédito/débito o cuenta PayPal. 
+                  Ideal para donaciones internacionales.
+                </p>
+                <ul style="color: #343434;" class="small">
+                  <li>Procesamiento instantáneo</li>
+                  <li>Múltiples monedas aceptadas</li>
+                  <li>Recibo automático</li>
+                </ul>
+              </div>
+              <div class="col-md-4 text-center">
+                <form action="https://www.paypal.com/donate" method="post" target="_blank">
+                  <input type="hidden" name="hosted_button_id" value="W4WR853BZ3HC6" />
+                  <button type="submit" class="btn btn-lg fw-bold"
+                          style="background-color: #0070ba; color: white; border: none; border-radius: 25px; padding: 12px 30px;">
+                    <i class="material-icons align-middle me-2">payments</i>
+                    Donar con PayPal
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transferencias Bancarias -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius: 15px;">
+          <div class="card-body p-4">
+            <h5 style="color: #343434;" class="fw-bold mb-3">
+              <i class="material-icons align-middle me-2" style="color: #085979;">account_balance</i>
+              Transferencia Bancaria
+            </h5>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <div class="bank-info p-3 position-relative" style="background-color: #f8f9fa; border-radius: 10px;">
+                  <button class="btn btn-sm position-absolute top-0 end-0 m-2" 
+                          style="background-color: #085979; color: white; border: none;"
+                          (click)="copiarDatosBanco('BCP')"
+                          title="Copiar datos">
+                    <i class="material-icons" style="font-size: 1rem;">content_copy</i>
+                  </button>
+                  <h6 style="color: #085979;" class="fw-bold">BCP - Soles</h6>
+                  <p style="color: #343434;" class="mb-1 small">N° de Cuenta: <strong>123-456789-0-12</strong></p>
+                  <p style="color: #343434;" class="mb-1 small">CCI: <strong>00212312345678901234</strong></p>
+                  <p style="color: #343434;" class="mb-0 small">Titular: <strong>Refugio Animal Feliz</strong></p>
+                </div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <div class="bank-info p-3 position-relative" style="background-color: #f8f9fa; border-radius: 10px;">
+                  <button class="btn btn-sm position-absolute top-0 end-0 m-2" 
+                          style="background-color: #085979; color: white; border: none;"
+                          (click)="copiarDatosBanco('BBVA')"
+                          title="Copiar datos">
+                    <i class="material-icons" style="font-size: 1rem;">content_copy</i>
+                  </button>
+                  <h6 style="color: #085979;" class="fw-bold">BBVA - Soles</h6>
+                  <p style="color: #343434;" class="mb-1 small">N° de Cuenta: <strong>0011-0234-5678901234</strong></p>
+                  <p style="color: #343434;" class="mb-1 small">CCI: <strong>01112300234567890123</strong></p>
+                  <p style="color: #343434;" class="mb-0 small">Titular: <strong>Refugio Animal Feliz</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Yape y Plin -->
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+              <div class="card-body text-center p-4">
+                <div class="mb-3">
+                  <i class="material-icons" style="font-size: 3rem; color: #7B1FA2;">qr_code</i>
+                </div>
+                <h5 style="color: #343434;" class="fw-bold mb-3">Yape</h5>
+                <div class="mb-3">
+                  <img src="https://i.postimg.cc/B6nb7613/qr.png" 
+                       alt="QR Code Yape" 
+                       style="width: 150px; height: 150px; border-radius: 10px; border: 2px solid #7B1FA2;">
+                </div>
+                <p style="color: #343434;" class="small mb-2">Número: <strong>999-888-777</strong></p>
+                <p style="color: #343434;" class="small mb-0">Titular: <strong>Refugio Animal Feliz</strong></p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 15px;">
+              <div class="card-body text-center p-4">
+                <div class="mb-3">
+                  <i class="material-icons" style="font-size: 3rem; color: #0cbaf4;">qr_code_scanner</i>
+                </div>
+                <h5 style="color: #343434;" class="fw-bold mb-3">Plin</h5>
+                <div class="mb-3">
+                  <img src="https://i.postimg.cc/B6nb7613/qr.png" 
+                       alt="QR Code Plin" 
+                       style="width: 150px; height: 150px; border-radius: 10px; border: 2px solid #0cbaf4;">
+                </div>
+                <p style="color: #343434;" class="small mb-2">Número: <strong>999-888-777</strong></p>
+                <p style="color: #343434;" class="small mb-0">Titular: <strong>Refugio Animal Feliz</strong></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección: Contacto Directo -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; background: linear-gradient(135deg, #343434 0%, #085979 100%);">
+          <div class="card-body p-5 text-center text-white">
+            <h3 class="mb-3">
+              <i class="material-icons align-middle me-2">contact_support</i>
+              ¿Necesitas Ayuda?
+            </h3>
+            <p class="mb-4 lead">
+              Estamos aquí para resolver tus dudas sobre donaciones
+            </p>
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+              <a [href]="whatsappLink" 
+                 target="_blank"
+                 class="btn btn-lg fw-bold d-flex align-items-center justify-content-center"
+                 style="background-color: #25D366; color: white; border: none; border-radius: 25px; padding: 15px 30px; min-width: 280px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+                     alt="WhatsApp" 
+                     style="width: 28px; height: 28px; margin-right: 12px; filter: brightness(0) invert(1);">
+                Escríbenos por WhatsApp
+              </a>
+              <a href="mailto:donaciones@refugioanimal.com" 
+                 class="btn btn-lg fw-bold d-flex align-items-center justify-content-center"
+                 style="background-color: #64BABE; color: white; border: none; border-radius: 25px; padding: 15px 30px; min-width: 280px;">
+                <i class="material-icons me-2" style="font-size: 28px;">email</i>
+                Envíanos un Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje Final -->
+    <div class="text-center mt-5">
+      <div class="alert border-0 shadow-sm" style="border-radius: 15px; background-color: #F3505A; color: white;">
+        <h5 class="mb-2">
+          <i class="material-icons align-middle me-2">favorite</i>
+          ¡Gracias por ser parte del cambio!
+        </h5>
+        <p class="mb-0">Tu generosidad hace posible que continuemos salvando vidas.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

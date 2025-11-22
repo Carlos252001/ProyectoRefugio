@@ -1,0 +1,449 @@
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, #ECEBEA 0%, #ffffff 100%); min-height: 100vh;">
+  <div class="container">
+    
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div class="mb-4">
+        <i class="material-icons" style="font-size: 4rem; color: #085979;">psychology_alt</i>
+      </div>
+      <h1 class="display-5 fw-bold mb-3" style="color: #343434;">
+        Adopción a Ciegas
+      </h1>
+      <p class="lead mb-4" style="color: #343434; max-width: 700px; margin: 0 auto;">
+        Responde estas preguntas y nuestro sistema inteligente encontrará a tu compañero perfecto. 
+        <span style="color: #085979; font-weight: 600;">¡Deja que la compatibilidad guíe tu corazón!</span>
+      </p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8">
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="(pasoActual / totalPasos) * 100 + '%'"></div>
+          </div>
+          <div class="progress-steps">
+            <div class="step" [class.active]="pasoActual >= 1" [class.completed]="pasoActual > 1" (click)="irAPaso(1)">
+              <div class="step-icon">1</div>
+              <span class="step-label">Estilo de Vida</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 2" [class.completed]="pasoActual > 2" (click)="irAPaso(2)">
+              <div class="step-icon">2</div>
+              <span class="step-label">Entorno</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 3" [class.completed]="pasoActual > 3" (click)="irAPaso(3)">
+              <div class="step-icon">3</div>
+              <span class="step-label">Experiencia</span>
+            </div>
+            <div class="step" [class.active]="pasoActual >= 4" [class.completed]="pasoActual > 4" (click)="irAPaso(4)">
+              <div class="step-icon">4</div>
+              <span class="step-label">Preferencias</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card form-card border-0 shadow-lg">
+          <div class="card-body p-4 p-md-5">
+            <form [formGroup]="preferenciasForm" (ngSubmit)="generarRecomendaciones()">
+
+              <!-- PASO 1: Estilo de Vida -->
+              <div *ngIf="pasoActual === 1" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">directions_run</i>
+                  Tu Estilo de Vida
+                </h4>
+                <p class="step-subtitle">Esto nos ayuda a entender tu rutina diaria</p>
+
+                <!-- Nivel de Actividad -->
+                <div class="question-group">
+                  <label class="question-label">¿Cómo describirías tu nivel de actividad física?</label>
+                  <div class="options-grid">
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('nivelActividad')?.value === 'Baja'"
+                            (click)="preferenciasForm.get('nivelActividad')?.setValue('Baja')">
+                      <div class="option-icon">
+                        <i class="material-icons">beach_access</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Baja</h6>
+                        <p>Paseos tranquilos, vida relajada</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('nivelActividad')?.value === 'Media'"
+                            (click)="preferenciasForm.get('nivelActividad')?.setValue('Media')">
+                      <div class="option-icon">
+                        <i class="material-icons">directions_walk</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Media</h6>
+                        <p>Paseos diarios, actividad moderada</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('nivelActividad')?.value === 'Alta'"
+                            (click)="preferenciasForm.get('nivelActividad')?.setValue('Alta')">
+                      <div class="option-icon">
+                        <i class="material-icons">sports</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Alta</h6>
+                        <p>Deportes, caminatas largas, mucha energía</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Horas en Casa -->
+                <div class="question-group">
+                  <label class="question-label">¿Cuántas horas pasas normalmente en casa?</label>
+                  <div class="options-grid">
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('horasEnCasa')?.value === 'Pocas'"
+                            (click)="preferenciasForm.get('horasEnCasa')?.setValue('Pocas')">
+                      <div class="option-icon">
+                        <i class="material-icons">work</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Pocas</h6>
+                        <p>4-6 horas al día</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('horasEnCasa')?.value === 'Algunas'"
+                            (click)="preferenciasForm.get('horasEnCasa')?.setValue('Algunas')">
+                      <div class="option-icon">
+                        <i class="material-icons">home</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Algunas</h6>
+                        <p>7-9 horas al día</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('horasEnCasa')?.value === 'Muchas'"
+                            (click)="preferenciasForm.get('horasEnCasa')?.setValue('Muchas')">
+                      <div class="option-icon">
+                        <i class="material-icons">weekend</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Muchas</h6>
+                        <p>10+ horas al día</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tipo de Vivienda -->
+                <div class="question-group">
+                  <label class="question-label">¿En qué tipo de vivienda vives?</label>
+                  <select class="form-select-custom" formControlName="tipoVivienda">
+                    <option value="">Selecciona tu tipo de vivienda</option>
+                    <option value="Apartamento">🏢 Apartamento</option>
+                    <option value="Casa">🏠 Casa</option>
+                    <option value="Finca">🌳 Finca</option>
+                    <option value="Otro">❓ Otro</option>
+                  </select>
+                </div>
+
+                <!-- Espacio Disponible -->
+                <div class="question-group">
+                  <label class="question-label">¿Cuánto espacio disponible tienes?</label>
+                  <div class="options-grid">
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('espacioDisponible')?.value === 'Pequeño'"
+                            (click)="preferenciasForm.get('espacioDisponible')?.setValue('Pequeño')">
+                      <div class="option-icon">
+                        <i class="material-icons">square_foot</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Pequeño</h6>
+                        <p>Apartamento pequeño</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('espacioDisponible')?.value === 'Mediano'"
+                            (click)="preferenciasForm.get('espacioDisponible')?.setValue('Mediano')">
+                      <div class="option-icon">
+                        <i class="material-icons">crop_square</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Mediano</h6>
+                        <p>Casa o apartamento amplio</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card"
+                            [class.active]="preferenciasForm.get('espacioDisponible')?.value === 'Grande'"
+                            (click)="preferenciasForm.get('espacioDisponible')?.setValue('Grande')">
+                      <div class="option-icon">
+                        <i class="material-icons">zoom_out_map</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Grande</h6>
+                        <p>Casa con patio o jardín</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 2: Entorno Familiar -->
+              <div *ngIf="pasoActual === 2" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">family_restroom</i>
+                  Tu Entorno Familiar
+                </h4>
+                <p class="step-subtitle">Para asegurar la compatibilidad con tu hogar</p>
+
+                <!-- ¿Tiene Niños? -->
+                <div class="question-group">
+                  <label class="question-label">¿Hay niños en tu hogar?</label>
+                  <div class="options-grid two-columns">
+                    <button type="button" 
+                            class="option-card large"
+                            [class.active]="preferenciasForm.get('tieneNinos')?.value === true"
+                            (click)="preferenciasForm.get('tieneNinos')?.setValue(true)">
+                      <div class="option-icon">
+                        <i class="material-icons">child_care</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Sí, hay niños</h6>
+                        <p>Busco una mascota familiar</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card large"
+                            [class.active]="preferenciasForm.get('tieneNinos')?.value === false"
+                            (click)="preferenciasForm.get('tieneNinos')?.setValue(false)">
+                      <div class="option-icon">
+                        <i class="material-icons">person</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>No hay niños</h6>
+                        <p>Hogar de adultos</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ¿Otras Mascotas? -->
+                <div class="question-group">
+                  <label class="question-label">¿Tienes otras mascotas?</label>
+                  <div class="options-grid two-columns">
+                    <button type="button" 
+                            class="option-card large"
+                            [class.active]="preferenciasForm.get('tieneOtrasMascotas')?.value === true"
+                            (click)="preferenciasForm.get('tieneOtrasMascotas')?.setValue(true)">
+                      <div class="option-icon">
+                        <i class="material-icons">pets</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Sí, tengo mascotas</h6>
+                        <p>Busco un compañero sociable</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card large"
+                            [class.active]="preferenciasForm.get('tieneOtrasMascotas')?.value === false"
+                            (click)="preferenciasForm.get('tieneOtrasMascotas')?.setValue(false)">
+                      <div class="option-icon">
+                        <i class="material-icons">pets</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>No tengo mascotas</h6>
+                        <p>Sería el único peludito</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 3: Experiencia -->
+              <div *ngIf="pasoActual === 3" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">school</i>
+                  Tu Experiencia
+                </h4>
+                <p class="step-subtitle">Para encontrar el nivel de cuidado ideal</p>
+
+                <div class="question-group">
+                  <label class="question-label">¿Qué experiencia tienes con mascotas?</label>
+                  <div class="options-vertical">
+                    <button type="button" 
+                            class="option-card vertical"
+                            [class.active]="preferenciasForm.get('experienciaMascotas')?.value === 'Ninguna'"
+                            (click)="preferenciasForm.get('experienciaMascotas')?.setValue('Ninguna')">
+                      <div class="option-icon">
+                        <i class="material-icons">new_releases</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Ninguna experiencia</h6>
+                        <p>Sería mi primera mascota como adulto</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card vertical"
+                            [class.active]="preferenciasForm.get('experienciaMascotas')?.value === 'Baja'"
+                            (click)="preferenciasForm.get('experienciaMascotas')?.setValue('Baja')">
+                      <div class="option-icon">
+                        <i class="material-icons">star_half</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Experiencia básica</h6>
+                        <p>Tuve mascotas cuando era niño/a</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card vertical"
+                            [class.active]="preferenciasForm.get('experienciaMascotas')?.value === 'Media'"
+                            (click)="preferenciasForm.get('experienciaMascotas')?.setValue('Media')">
+                      <div class="option-icon">
+                        <i class="material-icons">star</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Experiencia media</h6>
+                        <p>He tenido mascotas antes como adulto</p>
+                      </div>
+                    </button>
+                    
+                    <button type="button" 
+                            class="option-card vertical"
+                            [class.active]="preferenciasForm.get('experienciaMascotas')?.value === 'Alta'"
+                            (click)="preferenciasForm.get('experienciaMascotas')?.setValue('Alta')">
+                      <div class="option-icon">
+                        <i class="material-icons">auto_awesome</i>
+                      </div>
+                      <div class="option-content">
+                        <h6>Alta experiencia</h6>
+                        <p>Soy experto en cuidado animal</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PASO 4: Preferencias -->
+              <div *ngIf="pasoActual === 4" class="form-step">
+                <h4 class="step-title">
+                  <i class="material-icons align-middle me-2">favorite</i>
+                  Tus Preferencias
+                </h4>
+                <p class="step-subtitle">Estas preguntas son opcionales - ayudan a afinar las recomendaciones</p>
+
+                <div class="preferences-grid">
+                  <!-- Tamaño Preferido -->
+                  <div class="preference-item">
+                    <label class="preference-label">Tamaño preferido</label>
+                    <select class="form-select-custom" formControlName="tamanoPreferido">
+                      <option value="Cualquiera">🐕 Cualquiera</option>
+                      <option value="Pequeño">🐩 Pequeño (hasta 10kg)</option>
+                      <option value="Mediano">🐕 Mediano (10-25kg)</option>
+                      <option value="Grande">🦮 Grande (25kg+)</option>
+                    </select>
+                  </div>
+
+                  <!-- Energía Preferida -->
+                  <div class="preference-item">
+                    <label class="preference-label">Energía preferida</label>
+                    <select class="form-select-custom" formControlName="energiaPreferida">
+                      <option value="Cualquiera">⚡ Cualquiera</option>
+                      <option value="Baja">😴 Baja (tranquila)</option>
+                      <option value="Media">😊 Media (equilibrada)</option>
+                      <option value="Alta">🎾 Alta (muy activa)</option>
+                    </select>
+                  </div>
+
+                  <!-- Edad Preferida -->
+                  <div class="preference-item">
+                    <label class="preference-label">Edad preferida</label>
+                    <select class="form-select-custom" formControlName="edadPreferida">
+                      <option value="Cualquiera">🎂 Cualquiera</option>
+                      <option value="Cachorro">🐶 Cachorro (0-1 año)</option>
+                      <option value="Joven">🐕 Joven (1-3 años)</option>
+                      <option value="Adulto">🐾 Adulto (3-8 años)</option>
+                      <option value="Mayor">👴 Mayor (8+ años)</option>
+                    </select>
+                  </div>
+
+                  <!-- Sexo Preferido -->
+                  <div class="preference-item">
+                    <label class="preference-label">Sexo preferido</label>
+                    <select class="form-select-custom" formControlName="sexoPreferido">
+                      <option value="Cualquiera">❤️ Cualquiera</option>
+                      <option value="Macho">♂️ Macho</option>
+                      <option value="Hembra">♀️ Hembra</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="optional-note">
+                  <i class="material-icons">info</i>
+                  <span>Puedes elegir "Cualquiera" en todas las opciones para obtener recomendaciones más diversas</span>
+                </div>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <div class="form-navigation">
+                <div class="navigation-buttons">
+                  <button type="button" 
+                          class="btn btn-secondary"
+                          (click)="pasoAnterior()"
+                          *ngIf="pasoActual > 1"
+                          style="background-color: #64BABE; border: none; border-radius: 25px; padding: 12px 30px;">
+                    <i class="material-icons align-middle me-2">arrow_back</i>
+                    Anterior
+                  </button>
+                  
+                  <button type="button" 
+                          class="btn btn-primary"
+                          (click)="siguientePaso()"
+                          *ngIf="pasoActual < totalPasos"
+                          [disabled]="!esPasoValido(pasoActual)"
+                          style="background-color: #085979; border: none; border-radius: 25px; padding: 12px 30px;">
+                    Siguiente
+                    <i class="material-icons align-middle ms-2">arrow_forward</i>
+                  </button>
+                  
+                  <button type="submit" 
+                          class="btn btn-success"
+                          *ngIf="pasoActual === totalPasos"
+                          [disabled]="loading || !preferenciasForm.valid"
+                          style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%); border: none; border-radius: 25px; padding: 15px 40px; font-weight: 600;">
+                    <i class="material-icons align-middle me-2" *ngIf="!loading">search</i>
+                    <i class="material-icons align-middle me-2" *ngIf="loading">hourglass_empty</i>
+                    {{ loading ? 'Buscando tu match...' : 'Encontrar mi Match Perfecto' }}
+                  </button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+/* Efectos hover para las cards */
+.mascota-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 35px rgba(8, 89, 121, 0.15) !important;
+}
+
+/* Animación suave para todos los elementos interactivos */
+.mascota-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efecto en el botón de adoptar */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(8, 89, 121, 0.3);
+}
+
+/* Mejora la visualización de la historia en hover */
+.mascota-historia:hover {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 220px !important;
+  }
+  
+  .display-4 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Animación para el ícono de corazón */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Efecto hover para la sección de adopción a ciegas */
+.card:hover .material-icons {
+  animation: pulse 1s infinite;
+}
+
+/* Responsive para la nueva sección */
+@media (max-width: 768px) {
+  .card-body.p-5 {
+    padding: 2rem 1.5rem !important;
+  }
+  
+  .btn-lg {
+    padding: 10px 20px !important;
+    font-size: 1rem !important;
+  }
+}

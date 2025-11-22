@@ -1,0 +1,231 @@
+<div class="container-fluid py-5" style="background-color: #ECEBEA; min-height: 100vh;">
+  <div class="container">
+    
+<div class="row justify-content-center mb-5">
+  <div class="col-lg-10">
+    <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #343434 0%, #085979 100%);">
+      <div class="card-body p-5">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h2 class="text-white fw-bold mb-3">
+              <i class="material-icons align-middle me-2" style="font-size: 2rem;">explore</i>
+              ¿No sabes a quién adoptar?
+            </h2>
+            <p class="text-light mb-4 lead" style="font-size: 1.2rem; line-height: 1.6;">
+              Déjate sorprender por el destino! Prueba nuestra <strong>Adopción a Ciegas</strong> y descubre 
+              a tu compañero perfecto mediante un sistema de emparejamiento inteligente.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <button class="btn btn-lg fw-bold d-flex align-items-center"
+                      style="background-color: #64BABE; color: white; border: none; border-radius: 25px; padding: 12px 30px;"
+                      [routerLink]="['/adopcion-ciegas']">
+                <i class="material-icons me-2">psychology_alt</i>
+                Encontrar mi Match
+              </button>
+              <button class="btn btn-lg fw-bold d-flex align-items-center"
+                      style="background-color: transparent; color: white; border: 2px solid #64BABE; border-radius: 25px; padding: 12px 25px;"
+                      [routerLink]="['/como-funciona']">
+                <i class="material-icons me-2">help</i>
+                ¿Cómo funciona?
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 text-center">
+            <div class="position-relative">
+              <!-- Cambié la imagen por íconos más integrados -->
+              <div class="mb-3">
+                <i class="material-icons" style="font-size: 4rem; color: #F3505A; animation: pulse 2s infinite;">mystery</i>
+              </div>
+              <div class="mb-3">
+                <i class="material-icons" style="font-size: 4rem; color: #64BABE;">pets</i>
+              </div>
+              <div>
+                <i class="material-icons" style="font-size: 4rem; color: #ffffff;">favorite</i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Sección de Beneficios de Adopción a Ciegas -->
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10">
+        <div class="text-center mb-4">
+          <h4 style="color: #343434;" class="fw-bold">¿Por qué probar la Adopción a Ciegas?</h4>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="text-center p-3">
+              <div class="icon-container mb-3" style="width: 70px; height: 70px; background-color: #085979; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                <i class="material-icons text-white" style="font-size: 2rem;">emoji_objects</i>
+              </div>
+              <h6 style="color: #343434;" class="fw-bold">Emparejamiento Inteligente</h6>
+              <p style="color: #343434; font-size: 0.9rem;">Nuestro algoritmo analiza compatibilidad basada en tu estilo de vida y preferencias</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center p-3">
+              <div class="icon-container mb-3" style="width: 70px; height: 70px; background-color: #64BABE; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                <i class="material-icons text-white" style="font-size: 2rem;">treat</i>
+              </div>
+              <h6 style="color: #343434;" class="fw-bold">Sorpresa Emocionante</h6>
+              <p style="color: #343434; font-size: 0.9rem;">Descubre conexiones inesperadas que no habrías considerado inicialmente</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="text-center p-3">
+              <div class="icon-container mb-3" style="width: 70px; height: 70px; background-color: #F3505A; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                <i class="material-icons text-white" style="font-size: 2rem;">celebration</i>
+              </div>
+              <h6 style="color: #343434;" class="fw-bold">Historias Únicas</h6>
+              <p style="color: #343434; font-size: 0.9rem;">Cada match cuenta una historia especial de destino y conexión</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Original Mejorado -->
+    <div class="text-center mb-5">
+      <h1 class="display-4 fw-bold mb-3" style="color: #343434;">
+        Nuestros <span style="color: #085979;">Peluditos</span> en Adopción
+      </h1>
+      <p class="lead mb-4" style="color: #343434; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+        Cada colita que mueve cuenta una historia de esperanza. Conoce a nuestros amigos que buscan un hogar lleno de amor.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <span class="badge px-3 py-2" style="background-color: #085979; color: white; border-radius: 20px;">
+          <i class="material-icons me-1" style="font-size: 1rem;">pets</i>
+          {{mascotas.length}} Peluditos Disponibles
+        </span>
+        <span class="badge px-3 py-2" style="background-color: #64BABE; color: white; border-radius: 20px;">
+          <i class="material-icons me-1" style="font-size: 1rem;">favorite</i>
+          Buscan Familia
+        </span>
+      </div>
+    </div>
+
+    <!-- Grid de Mascotas (se mantiene igual) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+      <div class="col" *ngFor="let mascota of mascotas">
+        <div class="card h-100 shadow-lg border-0 mascota-card" 
+             style="border-radius: 20px; overflow: hidden; transition: all 0.3s ease;">
+          
+          <!-- Imagen con Badge de Estado -->
+          <div class="position-relative">
+            <img [src]="mascota.imagenURL || 'assets/img/default-pet.jpg'" 
+                 class="card-img-top" 
+                 alt="Foto de {{mascota.nombre}}"
+                 style="height: 280px; object-fit: cover;"
+                 (error)="mascota.imagenURL = 'assets/img/default-pet.jpg'">
+            <div class="position-absolute top-0 end-0 m-3">
+              <span class="badge px-3 py-2" 
+                    style="background-color: #085979; color: white; border-radius: 15px; font-size: 0.8rem;">
+                {{mascota.estado}}
+              </span>
+            </div>
+          </div>
+
+          <!-- Contenido de la Card -->
+          <div class="card-body d-flex flex-column p-4" style="background-color: white;">
+            
+            <!-- Información Principal -->
+            <div class="mb-3">
+              <h4 class="card-title fw-bold mb-2" style="color: #343434; font-size: 1.4rem;">
+                {{ mascota.nombre }}
+              </h4>
+              
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="d-flex align-items-center px-3 py-1" 
+                      style="background-color: #ECEBEA; border-radius: 15px; color: #343434; font-size: 0.9rem;">
+                  <i class="material-icons me-1" style="font-size: 1rem; color: #64BABE;">cake</i>
+                  {{ mascota.edad }} años
+                </span>
+                <span class="d-flex align-items-center px-3 py-1" 
+                      style="background-color: #ECEBEA; border-radius: 15px; color: #343434; font-size: 0.9rem;">
+                  <i class="material-icons me-1" style="font-size: 1rem; color: #F3505A;">female</i>
+                  {{ mascota.sexo }}
+                </span>
+                <span class="d-flex align-items-center px-3 py-1" 
+                      style="background-color: #ECEBEA; border-radius: 15px; color: #343434; font-size: 0.9rem;">
+                  <i class="material-icons me-1" style="font-size: 1rem; color: #085979;">straighten</i>
+                  {{ mascota.tamano }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Historia -->
+            <div class="mb-4 flex-grow-1">
+              <h6 class="fw-semibold mb-2" style="color: #085979; font-size: 1rem;">
+                <i class="material-icons align-middle me-1" style="font-size: 1.1rem;">history_edu</i>
+                Su Historia
+              </h6>
+              <p class="mascota-historia" style="color: #343434; font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ mascota.historia || 'Este peludito está esperando escribir su nueva historia contigo. ¡Dale la oportunidad de tener un final feliz!' }}
+              </p>
+            </div>
+
+            <!-- Características Adicionales -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-around text-center">
+                <div class="feature-item">
+                  <i class="material-icons" 
+                     [style.color]="mascota.vacunado ? '#085979' : '#cccccc'" 
+                     style="font-size: 1.5rem;">vaccines</i>
+                  <div class="feature-label" style="color: #343434; font-size: 0.8rem; margin-top: 4px;">
+                    {{mascota.vacunado ? 'Vacunado' : 'Por vacunar'}}
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <i class="material-icons" 
+                     [style.color]="mascota.soc_ninos ? '#64BABE' : '#cccccc'" 
+                     style="font-size: 1.5rem;">child_care</i>
+                  <div class="feature-label" style="color: #343434; font-size: 0.8rem; margin-top: 4px;">
+                    {{mascota.soc_ninos ? 'Con niños' : 'Sin niños'}}
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <i class="material-icons" 
+                     [style.color]="mascota.soc_animales ? '#F3505A' : '#cccccc'" 
+                     style="font-size: 1.5rem;">pets</i>
+                  <div class="feature-label" style="color: #343434; font-size: 0.8rem; margin-top: 4px;">
+                    {{mascota.soc_animales ? 'Con animales' : 'Solo'}}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón de Acción -->
+            <div class="mt-auto">
+              <a [routerLink]="['/formulario-adopcion', mascota._id]" 
+                 class="btn w-100 py-3 fw-bold d-flex align-items-center justify-content-center"
+                 style="background: linear-gradient(135deg, #085979 0%, #64BABE 100%); 
+                        color: white; 
+                        border: none; 
+                        border-radius: 15px;
+                        font-size: 1.1rem;
+                        transition: all 0.3s ease;">
+                <i class="material-icons me-2" style="font-size: 1.2rem;">home</i>
+                Adoptar a {{ mascota.nombre }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay mascotas -->
+    <div *ngIf="mascotas.length === 0" class="text-center py-5">
+      <div class="py-5">
+        <i class="material-icons" style="font-size: 4rem; color: #64BABE;">pets</i>
+        <h3 class="mt-3" style="color: #343434;">¡Qué maravilloso!</h3>
+        <p class="lead" style="color: #343434; max-width: 500px; margin: 0 auto;">
+          Todos nuestros peluditos han encontrado hogar. Vuelve pronto para conocer a nuevos amigos que buscan familia.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

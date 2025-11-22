@@ -1,0 +1,88 @@
+<div class="container mt-4">
+  <!-- Botones de navegación -->
+  <div class="d-flex justify-content-between mb-3 gap-2">
+    <h3 class="mb-0" style="color: #085979;">
+      <i class="material-icons align-middle">person_add</i>
+      Registrar Nuevo Administrador
+    </h3>
+    <div class="d-flex gap-2">
+      <a [routerLink]="['/gestion-mascotas']" class="btn btn-outline-secondary" 
+         style="border-color: #085979; color: #085979;">
+        <i class="material-icons align-middle">arrow_back</i> Volver al Panel
+      </a>
+    </div>
+  </div>
+
+  <!-- Formulario de registro -->
+  <div class="card shadow-sm mb-4 border-0" style="background-color: #ECEBEA; border-radius: 15px;">
+    <div class="card-header text-center border-0" style="background-color: #085979; color: white; border-radius: 15px 15px 0 0;">
+      <h4 class="mb-0">Datos del Nuevo Administrador</h4>
+    </div>
+    <div class="card-body p-4">
+      <form #registerForm="ngForm" (ngSubmit)="onSubmit()" class="register-form">
+        
+        <!-- Información del administrador -->
+        <div class="mb-4 p-3" style="background-color: rgba(255, 255, 255, 0.95); border-radius: 10px; border-left: 4px solid #085979; box-shadow: 0 2px 8px rgba(8, 89, 121, 0.1);">
+          <h5 class="mb-3" style="color: #085979;">
+            <i class="material-icons align-middle">admin_panel_settings</i> Credenciales de Acceso
+          </h5>
+          <div class="row g-3">
+            <!-- Usuario -->
+            <div class="col-12">
+              <label class="form-label fw-semibold" style="color: #085979;">Usuario</label>
+              <input type="text" class="form-control" name="username" placeholder="Nombre de usuario" 
+                [(ngModel)]="credentials.username" (input)="clearMessages()" required 
+                style="border-color: #64BABE; background-color: #fafafa;" />
+            </div>
+            
+            <!-- Contraseña -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" style="color: #085979;">Contraseña</label>
+              <input type="password" class="form-control" name="password" placeholder="Mínimo 6 caracteres" 
+                [(ngModel)]="credentials.password" (input)="clearMessages()" required 
+                style="border-color: #64BABE; background-color: #fafafa;" />
+            </div>
+            
+            <!-- Confirmar Contraseña -->
+            <div class="col-md-6">
+              <label class="form-label fw-semibold" style="color: #085979;">Confirmar Contraseña</label>
+              <input type="password" class="form-control" name="confirmPassword" placeholder="Repite la contraseña" 
+                [(ngModel)]="credentials.confirmPassword" (input)="clearMessages()" required 
+                style="border-color: #64BABE; background-color: #fafafa;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensajes de estado -->
+        <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center" role="alert" 
+             style="border-radius: 10px; border-left: 4px solid #F3505A;">
+          <i class="material-icons me-2">error</i>
+          {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center" role="alert"
+             style="border-radius: 10px; border-left: 4px solid #64BABE;">
+          <i class="material-icons me-2">check_circle</i>
+          {{ successMessage }}
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button type="button" class="btn px-4 py-2" (click)="credentials = { username: '', password: '', confirmPassword: '' }; clearMessages()"
+                  style="border-radius: 25px; background-color: #64BABE; color: white; border: none; box-shadow: 0 2px 6px rgba(100, 186, 190, 0.3);">
+            <i class="material-icons align-middle">clear</i> Limpiar
+          </button>
+          <button type="submit" class="btn px-4 py-2" [disabled]="loading"
+                  style="background-color: #085979; color: white; border: none; border-radius: 25px; box-shadow: 0 2px 6px rgba(8, 89, 121, 0.3);">
+            <span *ngIf="!loading">
+              <i class="material-icons align-middle">person_add</i> Registrar Administrador
+            </span>
+            <span *ngIf="loading">
+              <i class="material-icons spinner align-middle">refresh</i> Registrando...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

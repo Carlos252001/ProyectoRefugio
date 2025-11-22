@@ -1,0 +1,122 @@
+/* Estadísticas - Solo tus colores */
+.stats-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-left: 4px solid #085979;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stats-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: #085979; /* Azul principal */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stats-content h3 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #085979; /* Azul principal */
+}
+
+.stats-label {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Estados - Solo tus colores */
+.estado-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-pendiente { background: #ECEBEA; color: #333; } /* Gris claro */
+.badge-enrevision { background: #64BABE; color: white; } /* Turquesa */
+.badge-aprobado { background: #085979; color: white; } /* Azul oscuro */
+.badge-enproceso { background: #64BABE; color: white; } /* Turquesa */
+.badge-adoptado { background: #085979; color: white; } /* Azul oscuro */
+.badge-rechazado { background: #DA251C; color: white; } /* Rojo principal */
+
+/* Compatibilidad - Solo tus colores */
+.compatibilidad-progress {
+  height: 8px;
+  background: #ECEBEA; /* Gris claro */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-baja { background: #DA251C; } /* Rojo principal */
+.progress-media { background: #F3505A; } /* Rojo secundario */
+.progress-alta { background: #64BABE; } /* Turquesa */
+.progress-excelente { background: #085979; } /* Azul oscuro */
+
+.compatibilidad-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Avatar */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #085979; /* Azul oscuro */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* Botones */
+.btn-outline-primary {
+  border-color: #085979; /* Azul oscuro */
+  color: #085979;
+}
+
+.btn-outline-primary:hover {
+  background: #085979;
+  color: white;
+}
+
+.btn-outline-danger {
+  border-color: #DA251C; /* Rojo principal */
+  color: #DA251C;
+}
+
+.btn-outline-danger:hover {
+  background: #DA251C;
+  color: white;
+}
+
+/* Efectos hover */
+.table-row-hover:hover {
+  background-color: #f8f9fa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-card {
+    padding: 1rem;
+  }
+  .stats-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+}
